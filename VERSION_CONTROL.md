@@ -1,5 +1,13 @@
 # Version control and branches
 
+## Remote
+
+- `origin` = `git@github.com:Asuka-SYNC/AI4AI.git`
+- `main` tracks `origin/main` and contains the integrated project.
+- `feature/rl-stack` is also synced.
+- Local config: `push.default=current`, `push.autoSetupRemote=true`; future commits
+  should be pushed to `origin` after testing.
+
 ## Repository layout
 
 - `main` — stable, reviewed baseline.  Keep this usable.
