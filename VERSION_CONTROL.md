@@ -15,6 +15,8 @@ Current feature branches (all begin at the same baseline commit):
   imitation, progressive expansion.
 - `feature/language-grounding` — grounded instructions, word/action coupling.
 - `feature/stereo-object-permanence` — stereo MuJoCo object-permanence probe.
+- `feature/arm-sensorimotor` — multimodal MuJoCo arm testbed: stereo, force/touch,
+  gravity/accelerometer/gyro, contact audio, joint-target control.
 
 Because the repository began as a collection of experimental probes, the
 branches initially point to the same baseline commit.  New work should be done

@@ -456,6 +456,13 @@ architecture.
 
 ![stereo occlusion](artifacts/figures/stereo_occlusion.png)
 
+## MuJoCo arm sensorimotor testbed
+
+A P0/P1 scaffold now exposes an arm with stereo vision, proprioception,
+touch/force, gravity/accelerometer/gyro and contact audio; see
+[`ARM_TESTBED.md`](ARM_TESTBED.md).  It is a sensor/actuator testbed, not yet the
+full learned fast/slow controller.
+
 ## What is borrowed from existing research code
 
 The repositories below were cloned into [`references/`](references/) and used
