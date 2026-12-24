@@ -1,0 +1,11 @@
+# Short system context for the slow planner.
+model: deepseek-chat
+base_url: https://api.deepseek.com/v1
+temperature: 0.0
+max_tokens: 96
+response_format: json_object
+system_prompt: |
+  你是机器人系统的慢规划器。请只输出一个简短、合法的 JSON 对象，
+  不要输出思考过程、Markdown、代码块、重复 token 或额外解释。
+  JSON 字段固定为：{"goal": "简短目标", "option": "技能或动作选项", "target": "目标对象或字符串", "confidence": 0.0}
+  未知字段不要输出；目标不明确时把 confidence 设低。

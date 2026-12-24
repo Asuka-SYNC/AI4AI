@@ -139,7 +139,27 @@ References: [MiniSkydive: System 1–2 coordination with shared context](https:/
 6. **Complex composition**: multiple options in sequence; measure whether a
    single high-level thought invokes a long, correct skill sequence.
 
-## 6. What is needed to start the live API part
+## 6. DeepSeek API configuration
+
+Local secrets live in `.env` (ignored by git; `chmod 600`):
+
+```bash
+cp .env.example .env
+# edit .env, set DEEPSEEK_API_KEY
+```
+
+The short slow-planner context is in `configs/deepseek_slow.yaml`; it asks for
+one compact JSON object with `goal`, `option`, `target` and `confidence`, with
+temperature 0 and a small token budget.  A smoke test is:
+
+```bash
+PYTHONPATH=src .venv/bin/python scripts/check_deepseek.py
+```
+
+The API key is never logged or committed.  The current key was provided in
+chat, so rotate it when convenient.
+
+## 7. What is needed to start the live API part
 
 - `DEEPSEEK_API_KEY` in the environment (not committed to git);
 - model name and whether the chosen API accepts images;

@@ -1,8 +1,10 @@
-# hjepa-lab: a hierarchical JEPA + inverse dynamics + metacognitive-gate testbed
+# 个人娱乐项目，不涉及任何科研与跑分
+
+**hjepa-lab: a hierarchical JEPA + inverse dynamics + metacognitive-gate testbed**
 
 [![figure](artifacts/figures/reach_rollout.png)](artifacts/figures/reach_rollout.png)
 
-A self-contained research pipeline for the architecture discussed in this
+A self-contained personal exploratory pipeline for the architecture discussed in this
 session:
 
 > **token stream as the slow/control plane, JEPA latent dynamics as the fast/data
