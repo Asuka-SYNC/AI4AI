@@ -44,7 +44,7 @@ class FastReflex:
             self.state.triggered = True
             return self.state.target
         if force_norm > self.force_threshold:
-            self.state.hold = self.hold_steps
+            self.state.hold = max(0, self.hold_steps - 1)
             self.state.target = self.home.copy()
             self.state.triggered = True
         else:
