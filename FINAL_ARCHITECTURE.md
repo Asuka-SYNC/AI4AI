@@ -147,7 +147,74 @@ a_fast = π_fast(o_t, o_{t-1}, a_{t-1}, goal, optional predicted_state)
 - 但单纯加宽没有解决 Stage 2 的 right-target 问题；
 - 下一步应扩展模块/ recurrent/attention，而不是只增加宽度。
 
-### 1.8 语言、交流、他心
+### 1.8 多时间尺度：反射、快预测、慢工作空间与“一个念头”
+
+实际系统不应只有“快/慢”两层，而应至少有不同时间尺度的预测与控制：
+
+| 层 | 时间尺度 | 作用 | 主要接口 |
+|---|---|---|---|
+| P0 reflex | 毫秒级 | 直接反馈/保护/稳定 | 传感器→动作 |
+| P1 fast predictor + controller | 几十毫秒 | 短时程预测式反馈、动作 chunk | 查询快速 predictor，输出动作 |
+| P2 slow workspace | 百毫秒–秒级 | 目标、规划、覆盖、语言/社会推理 | 查询 JEPA/长 rollout，输出 goal/override |
+| P3 memory/consolidation | 分钟–一生 | 经验、巩固、习惯、先天结构 | replay / 权重更新 |
+
+JEPA 不必在每次 P0/P1 反馈时都跑完整的大模型。更合理的接口是：
+
+- P0/P1 使用**快速 predictor**（小模型、浅层、缓存、蒸馏或 early-exit）；
+- P2 使用完整的 JEPA/长时程 rollout；
+- 同一个 latent/world model 可以有快慢两个查询预算，而不是所有层共享一个推理延迟。
+
+#### 反向下行通路：慢系统如何影响快系统
+
+慢系统不是逐条产生肌肉/按键命令，而是通过几类“高层条件”下行：
+
+- **goal latent / constraint**：告诉快控制器“要实现什么”；
+- **skill/option selection**：选择并参数化一个已学会的动作 chunk；
+- **attention / gain / priming**：提高某些预测/动作通路的优先级；
+- **override / inhibit / commit**：在必要时阻断快系统或直接提交动作。
+
+接口可以是：
+
+```
+slow -> goal/option/constraint
+     -> mid-level policy / inverse model / action chunk
+     -> fast controller (proprioception + force/tactile feedback)
+     -> action
+```
+
+同时，快系统把 action/efference copy 送回 predictor 和 slow：
+
+```
+fast action -> efference copy -> predictor -> expected sensory consequence
+                                      ↓
+                         actual observation/error -> slow (when surprised)
+```
+
+#### 盲打/一个念头为什么可能
+
+盲打不是一个念头直接指定每根手指，而是：
+
+1. 慢系统只给出一个压缩目标：“打这个句子/词”；
+2. 过去练习把按键序列编译成快系统的 conditional motor skill；
+3. 这个 skill 在 fast controller 中展开为字符/动作 chunk；
+4. JEPA/fast predictor 预测视觉、触觉和按键结果；
+5. 快反馈修正手指、节奏、按键错误；
+6. 慢系统只在错误/不确定/新情境时被唤起。
+
+所以“一个念头”更类似一个**函数调用**，而不是一段完整程序：
+
+> 念头是 goal/option/constraint；快系统保存的是编译好的函数体（habit/skill）；预测器和反馈负责执行中的纠错。
+
+这也解释了为什么思考不应控制所有低层动作：如果每个按键都经过慢 workspace，会非常慢；自动化的本质是**把细节下沉到快控制器和已编译的 skill**。
+
+#### 需要验证的接口问题
+
+- 快速 predictor 能否从 JEPA 蒸馏/共享 latent，同时满足反馈延迟？
+- 慢系统输出的 goal/option 能否被 inverse model 稳定映射到动作 chunk？
+- 快系统的 error 如何只在必要时上行，而不淹没慢系统？
+- 慢系统的 override 是否会破坏 fast skill 的稳定性。
+
+### 1.9 语言、交流、他心
 
 - 语言不是外挂 LLM；必须是 grounded 的符号通道；
 - 12 通道本身不产生交流；必须有部分可观测、信息不对称和协作压力；

@@ -848,6 +848,46 @@ JEPA 预测没有带来控制收益，反而稍差。这说明：**当前 JEPA �
 - 慢系统看到的“未来”应是预测未来，而不是真实未来；
 - 世界模型只有在改变决策时才有价值；
 - 记忆/可塑性、先天结构、模仿/进化、通信/自他分别位于不同层。
+
+
+### 第 28 轮：多层时间尺度、反向下行通路与盲打
+
+> 我觉得实际上可能比这个还要复杂，是一个更加复杂的多层结构，底层的快速反馈反射可以快速拉起jepa的预测，获得预测信息并且立刻做出反馈，而更高层的慢系统具有可以根据jepa的预测做出一定的选择，不过反过来进行反射的通路我还没有想清楚，我们是怎么靠一个念头就可以实现这么复杂的操作的？比如盲打之类的
+
+这一轮进一步确认了不是简单的“fast/slow 两层”，而是多时间尺度：
+
+- P0 反射/保护/稳定（毫秒级）；
+- P1 快速预测式反馈/动作 chunk（几十毫秒）；
+- P2 慢 workspace/规划/语言/社会推理（百毫秒–秒级）；
+- P3 memory/consolidation（分钟–一生）。
+
+JEPA 是预测服务，但不应在 P0/P1 每次反馈时都运行完整大模型；需要快速 predictor（小模型、浅层、缓存、蒸馏、early-exit）和慢速 JEPA rollout 两种查询预算。
+
+反向下行通路不是逐条肌肉命令，而是：
+
+- goal latent / constraint；
+- skill/option selection；
+- attention/gain/priming；
+- override/inhibit/commit。
+
+完整路径是：
+
+```
+slow -> goal/option -> mid-level policy/inverse model
+     -> fast controller (proprioception + force/tactile feedback)
+     -> action
+```
+
+同时 fast action/efference copy 送回 predictor，预测 sensory consequence，与真实 observation 比较；只有惊讶/误差/不确定上行到慢系统。
+
+“一个念头”之所以能完成复杂操作（如盲打），是因为：
+
+- 念头只给出压缩目标/函数调用；
+- 盲打动作序列已经被编译成快系统的 conditional motor skill；
+- predictor + fast feedback 处理手指、节奏、触觉和错误；
+- 慢系统只在错误/新情境时介入。
+
+这不是一个念头控制所有细节，而是 **goal/option 调用已编译的 skill**。
 ---
 
 ## 3. 当前代码与结果（基线）
