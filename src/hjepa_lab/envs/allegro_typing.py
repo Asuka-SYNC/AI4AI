@@ -25,8 +25,13 @@ TYPING_DIR = ASSET_DIR / "typing"
 
 
 def _font(size: int) -> ImageFont.ImageFont:
-    path = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
-    return ImageFont.truetype(str(path), size) if path.exists() else ImageFont.load_default()
+    for path in (
+        Path("/usr/share/fonts/dejavu-sans-fonts/DejaVuSans-Bold.ttf"),
+        Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
+    ):
+        if path.exists():
+            return ImageFont.truetype(str(path), size)
+    return ImageFont.load_default()
 
 
 class AllegroTypingWorld:
