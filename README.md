@@ -491,7 +491,8 @@ For the complete conversation record, architecture review and phased plan, see
 conventions are in [`VERSION_CONTROL.md`](VERSION_CONTROL.md).  The current synthesis of the target
 architecture is in [`FINAL_ARCHITECTURE.md`](FINAL_ARCHITECTURE.md).  The installed RL/simulation
 stack and environment split are documented in [`RL_STACK.md`](RL_STACK.md).  The bridge between JEPA and a slow LLM such as
-DeepSeek is outlined in [`JEPA_LLM_BRIDGE.md`](JEPA_LLM_BRIDGE.md).  The current
+DeepSeek is outlined in [`JEPA_LLM_BRIDGE.md`](JEPA_LLM_BRIDGE.md).  Notes on capacity growth and
+continual skill acquisition are in [`CAPACITY_GROWTH.md`](CAPACITY_GROWTH.md).  The current
 perception/embodiment and forward/inverse audit is in
 [`SENSOR_AUDIT.md`](SENSOR_AUDIT.md).  A small MuJoCo/PyBullet feasibility
 probe is in [`SIM_BACKEND_PROBE.md`](SIM_BACKEND_PROBE.md).
