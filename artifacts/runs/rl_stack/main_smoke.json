@@ -1,0 +1,13 @@
+{
+  "torch": "2.15.0+cu134",
+  "cuda": true,
+  "gymnasium": "1.4.0",
+  "torchrl": "0.15.0",
+  "tensordict": "0.15.7",
+  "metaworld_env": "reach-v3",
+  "gym_reacher_obs_shape": [
+    10
+  ],
+  "torchrl_reacher_reward": -1.17835533618927,
+  "torchrl_metaworld_reward": 1.399276852607727
+}
