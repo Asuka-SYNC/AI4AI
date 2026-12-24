@@ -39,8 +39,8 @@ XML = """
   <camera name="left" pos="-.09 -2.0 1.25" mode="targetbody" target="lookat"/>
   <camera name="right" pos=".09 -2.0 1.25" mode="targetbody" target="lookat"/>
   <body name="base" pos="0 0 .40">
-    <geom type="box" size=".07 .07 .04" rgba=".20 .20 .20 1"/>
-    <body name="link1" pos="0 0 .04">
+    <geom type="box" size=".07 .07 .02" rgba=".20 .20 .20 1"/>
+    <body name="link1" pos="0 0 .06">
       <joint name="j1" type="hinge" axis="0 1 0" range="-150 150" damping=".25"/>
       <geom type="capsule" fromto="0 0 0 .27 0 0" size=".035" rgba=".70 .45 .25 1"/>
       <body name="link2" pos=".27 0 0">
@@ -62,8 +62,8 @@ XML = """
   </body>
  </worldbody>
  <actuator>
-  <position joint="j1" kp="10000" kv="100" ctrlrange="-1.5 1.5"/>
-  <position joint="j2" kp="10000" kv="100" ctrlrange="-1.5 1.5"/>
+  <position joint="j1" kp="1000" kv="20" ctrlrange="-1.5 1.5"/>
+  <position joint="j2" kp="1000" kv="20" ctrlrange="-1.5 1.5"/>
  </actuator>
  <sensor>
   <jointpos joint="j1"/><jointvel joint="j1"/>

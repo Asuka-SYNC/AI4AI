@@ -71,3 +71,50 @@ because retraction causes another collision).  This is a controller/gain and
 contact-dynamics problem, not evidence for the architecture.  The next step is
 to move the low-level controller to torque/PD + gravity compensation and tune
 the reflex threshold with a realistic contact model.
+
+## Parameter-tuning attempt (round 29)
+
+Changes tried:
+
+- fixed base/link self-collision in the XML (base geom shortened, link1
+  attached higher);
+- joint position servo gains reduced from `kp=10000, kv=100` to
+  `kp=1000, kv=20`;
+- still using `dt=0.002`, `frame_skip=4`;
+- fast reflex threshold 50, hold 8 steps, bang-bang retract to home.
+
+Gain sweep at target q1=0.6 (max hand force norm):
+
+| kp | hand z | max force |
+|---:|---:|---:|
+| 200 | 0.399 | 64.8 |
+| 500 | 0.376 | 151.0 |
+| 1000 | 0.345 | 271.2 |
+| 2000 | 0.306 | 481.7 |
+| 5000 | 0.251 | 1103.4 |
+| 10000 | 0.227 | 1849.8 |
+
+After the base/link collision fix and `kp=1000`:
+
+- no reflex: max force ~185, max audio ~25.7;
+- force reflex: max force ~194, max audio ~11.0, object remained near its
+  initial position.
+
+So **lowering gains reduces the force scale, but the current position servo and
+bang-bang force reflex still do not give a clean force-limiting result**.
+
+Recommended next parameter changes:
+
+- move to **torque motors + PD + gravity compensation** instead of a stiff
+  position servo;
+- start with joint effort gains around 50–150 Nm/rad and damping 5–15 Nm·s/rad,
+  torque limits 20–40 Nm (tune by experiment);
+- use a **proportional / impedance reflex** with a low-pass force signal,
+  threshold ~10–30 N, hold time 5–10 control steps;
+- control frequency 250–500 Hz (small dt, frame_skip 1–2) for contact tasks;
+- tune contact softness (`solref`/`solimp`), object density/friction and sensor
+  site placement;
+- keep force/touch sensor noise and saturation in the loop.
+
+The current arm testbed is useful for sensor/loop prototyping, but its contact
+dynamics are not yet suitable for claiming physically meaningful force control.
