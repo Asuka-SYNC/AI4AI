@@ -9,44 +9,33 @@
 
 我们想要的不是“一个更大的 transformer”，而是一个**预测式具身系统**：
 
-> 快系统默认用短时程预测做反馈；慢系统是常驻的注意力/工作空间，可按需覆盖、抑制或调制快系统；世界模型只在真正改变决策时保留；记忆和可塑性把经历变成习惯和先天结构；语言和合作建立在 grounded 的感知—动作—结果循环上。
+> **预测服务（JEPA/IDM）和控制器是分开的**：JEPA 只负责预测，不负责处理反馈；快控制器是默认常驻的反馈回路，可以查询预测，但不是预测系统的一部分；慢系统是常驻工作空间，可覆盖、抑制或调制快控制器；世界模型只有在真正改变决策时才有价值。
 
 ---
 
 ## 1. 总体分层
 
 ```
-              ┌──────────────── sensors / body ────────────────┐
-              │ stereo RGB / depth, proprio, touch/force,      │
-              │ efference copy, self-state, social signals     │
-              └──────────────────────┬────────────────────────┘
-                                     │
-              ┌──────────────────────▼────────────────────────┐
-              │ FAST LOOP (default, always-on)                 │
-              │ short-horizon predictor + feedback controller  │
-              │ a_fast = π_fast(o_t, o_{t-1}, a_{t-1}, goal)    │
-              └──────────────────────┬────────────────────────┘
-                                     │
-              ┌──────────────────────▼────────────────────────┐
-              │ ARBITRATION / SWITCH                           │
-              │ fast by default; slow can inhibit/override/    │
-              │ modulate/commit; hysteresis + safety          │
-              └──────────────────────┬────────────────────────┘
-                                     │
-       ┌─────────────────────────────▼────────────────────────────┐
-       │ SLOW WORKSPACE (persistent, asynchronous, interruptible)  │
-       │ causal attention / working memory / predicted futures     │
-       │ goal, query, hypothesis, constraint, commit, interrupt    │
-       └───────────────┬───────────────────────────┬──────────────┘
-                       │ query/rollout              │ write/commit
-                       ▼                           ▼
-              ┌─────────────────┐         ┌──────────────────────┐
-              │ WORLD MODEL     │         │ MEMORY / PLASTICITY  │
-              │ JEPA forward    │         │ episodic cache       │
-              │ inverse (IDM)   │         │ replay / consolidation│
-              │ action rollout  │         │ fast / slow weights  │
-              └─────────────────┘         └──────────────────────┘
+sensors / body
+   │
+   ├──────────────────────────► FAST CONTROLLER ──► a_fast ─────────┐
+   │                              (default feedback loop)              │
+   │                                                                   │
+   ├──────────────────────────► SLOW WORKSPACE ──► override ────────┤
+   │                              (persistent, override)              │
+   │                                     │                           │
+   │                                     │ query / rollout           │
+   │                                     ▼                           │
+   ├──────────────────────────► PREDICTOR SERVICE (JEPA / IDM) ──────┤
+   │                              (open-loop prediction only)        │
+   │                                                                   ▼
+   └──────────────────────────────────────────────────────────────► ARBITER
+                                                                       │
+                                                                       ▼
+                                                                     action
 ```
+
+注意图里 **PREDICTOR SERVICE 不在动作反馈回路里**：它被控制器查询，本身不接收“控制误差”、不选择动作、不做反馈补偿。
 
 ### 1.1 传感器与身体
 
@@ -57,19 +46,31 @@
 
 **食物不是必须的。** 食物只是任务奖励；我们更希望学习来自预测、接触、交互和结果，而不是一个单一 scalar reward。
 
-### 1.2 快系统：默认常驻的预测式反馈
+### 1.2 快控制器：默认常驻的反馈回路（不是 JEPA）
 
-快系统不是“没有预测的反射”。它是：
+先区分两个东西：
+
+- **预测子系统**：JEPA / forward model / IDM，只做状态、动作后果和 latent 的预测；它是被查询的 service；
+- **快控制器**：默认常驻的闭环控制器，接收观察、误差、目标，输出动作；它可以读取/查询预测，但反馈处理、动作选择、误差补偿是控制器自己的职责。
+
+快控制器是：
 
 - 短时程、摊销后的预测控制；
 - 直接接收当前/短历史，输出动作；
 - 不需要先经过慢系统；
-- 训练容易：自监督预测、行为克隆、短期 RL；
-- 内部可以有短 horizon forward model / 误差反馈：
-  `a_fast = a_ff + correction(predicted_error)`。
+- 训练容易：行为克隆、短期 RL、自监督辅助；
+- 内部可以有自己的轻量 short-horizon predictor；但这个内部预测器也不要和共享的 JEPA service 混为一谈。
 
-习惯（habit）属于这里：重复的慢动作会被编译成快反馈。  
-但快系统不是硬编码的反射；它也可由模仿、模仿后再巩固、或进化得到的初始结构塑造。
+`a_fast` 可以写成：
+
+```
+a_fast = π_fast(o_t, o_{t-1}, a_{t-1}, goal, optional predicted_state)
+```
+
+习惯（habit）属于快控制器：重复的慢动作会被编译成快反馈。  
+快控制器也可以由模仿、模仿后再巩固、或进化得到的初始结构塑造。
+
+控制器的误差信号是“任务误差/反馈误差”；JEPA 的训练信号是“预测误差”。两者不应混为一个 loss。
 
 ### 1.3 慢系统：常驻工作空间，不是开关
 
@@ -102,12 +103,26 @@
 
 当前 stereo 实验的 causal transformer 只允许 `t' <= t`；这是一个约束，不是缺陷。
 
-### 1.5 世界模型与 JEPA
+### 1.5 预测子系统：JEPA / IDM 是服务，不是控制器
 
-- JEPA 的目标是 latent 预测/表征，不是推理本身；
-- 世界模型必须被用于 rollout、规划、反事实比较或好奇心，否则只是旁路模块；
-- 当前 reach 的 JEPA rerank 没有带来控制收益，因此目前不能让 JEPA 成为“默认成立”的核心；
+- JEPA 的目标是 latent 预测/表征，不是动作选择、反馈或推理本身；
+- JEPA 可以被快控制器/慢 workspace 查询，用来做 rollout、规划、反事实比较或好奇心；
+- JEPA 不处理控制反馈误差，也不负责“阻断快系统”；
+- 当前 StereoJEPA 是“encoder + causal predictor + object position probe”的预测/读出模型，不是 fast controller；它没有动作输出、没有反馈回路；
+- 当前 reach 的 fast policy 是控制器，JEPA 是独立的世界模型；两者通过 latent 接口连接；
+- 当前 reach 的 JEPA rerank 没有带来控制收益，因此不能让“JEPA 默认有用”成为事实；
 - 下一步需要 action-conditioned forward model、inverse model，以及能让预测改变动作的实验。
+
+组件契约：
+
+| 组件 | 输入 | 输出 | 训练目标 | 不负责 |
+|---|---|---|---|---|
+| Predictor / JEPA | state / latent, optional action | future latent / state | 预测、JEPA、rollout | 动作选择、反馈补偿、override |
+| IDM | consecutive latents | action / inverse code | 逆动力学 | 动作策略、长期规划 |
+| Fast controller | obs, short history, goal/error | action | BC / RL / control | 预测未来本身、长期规划 |
+| Slow workspace | memory, predictions, events | goal/override/plan | 规划/推理/指令 | 高频反射 |
+| Arbiter | fast/slow outputs | action | override policy/safety | 预测世界 |
+| Memory | experience | retrieval / consolidated weights | replay / consolidation | 即时控制 |
 
 ### 1.6 记忆、习惯、可塑性
 

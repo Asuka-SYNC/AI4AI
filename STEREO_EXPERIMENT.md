@@ -7,7 +7,9 @@ position while it passes behind an occluder?
 
 This is deliberately small: one red sphere, one occluder, two fixed cameras, no
 food, no reward, no actions.  It tests **object position persistence**, not full
-object abstraction.
+object abstraction.  `StereoJEPA` is a prediction service: the object-position
+head is a readout/probe, not a feedback controller; there is no action loop in
+this experiment.
 
 ## Data
 

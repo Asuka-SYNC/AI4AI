@@ -1,5 +1,12 @@
 # Architecture and equations
 
+**Important boundary:** JEPA is a *prediction service* (future latents/rollouts),
+not a controller.  The fast policy, slow planner/workspace, gate/arbiter and
+memory are separate modules that may query JEPA.  Feedback error is a control
+signal, not the JEPA prediction loss.  See `FINAL_ARCHITECTURE.md` for the
+component contracts; `StereoJEPA`'s object-position head is a probe/readout, not
+a feedback controller.
+
 ## State and observation
 
 For each frame `t`:
