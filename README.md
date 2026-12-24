@@ -447,6 +447,13 @@ head predicts the next latent.  No food, reward, actions, or policy are used.
 Stereo roughly halves occluded-frame 3-D error.  See
 [`STEREO_EXPERIMENT.md`](STEREO_EXPERIMENT.md) for architecture and limitations.
 
+A 3-frame future-window probe compared causal, oracle-future and predicted-future
+slots.  Real future frames are an upper bound only; predicted future frames use a
+forward latent predictor.  Occluded-frame RMSE: causal 0.0281, oracle 0.0109,
+predicted 0.0273.  The current forward predictor is still too weak.  See
+[`FINAL_ARCHITECTURE.md`](FINAL_ARCHITECTURE.md) for the target fast/slow
+architecture.
+
 ![stereo occlusion](artifacts/figures/stereo_occlusion.png)
 
 ## What is borrowed from existing research code
@@ -470,7 +477,8 @@ MuJoCo/OGBench environments.  See [`REFERENCES.md`](REFERENCES.md) for details.
 
 For the complete conversation record, architecture review and phased plan, see
 [`MANUAL.md`](MANUAL.md) and [`ROADMAP.md`](ROADMAP.md).  Branch and release
-conventions are in [`VERSION_CONTROL.md`](VERSION_CONTROL.md).  The current
+conventions are in [`VERSION_CONTROL.md`](VERSION_CONTROL.md).  The current synthesis of the target
+architecture is in [`FINAL_ARCHITECTURE.md`](FINAL_ARCHITECTURE.md).  The current
 perception/embodiment and forward/inverse audit is in
 [`SENSOR_AUDIT.md`](SENSOR_AUDIT.md).  A small MuJoCo/PyBullet feasibility
 probe is in [`SIM_BACKEND_PROBE.md`](SIM_BACKEND_PROBE.md).

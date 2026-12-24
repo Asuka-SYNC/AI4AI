@@ -180,6 +180,17 @@
 - [ ] 与触觉/力觉绑定
 - [ ] 动作与 object-centric slot/attention
 
+
+## Phase 15：快反馈 / 慢覆盖 / 预测未来
+
+- [ ] 快系统常驻短时程反馈控制器（不依赖慢系统）
+- [ ] 快系统的短时 forward model / 误差反馈
+- [ ] 慢系统 override / inhibit / modulate + hysteresis
+- [x] 区分真实未来、预测未来、延迟观察三种 future 设定
+- [x] stereo 3-frame window：causal 0.0281 / oracle 0.0109 / predicted 0.0273（occluded RMSE）
+- [ ] 改进 predicted future（动作条件 / better world model）
+- [ ] 动作条件 + efference copy 的 fast loop
+
 ## 当前下一步
 
 1. Stage 1B：随机移动方块推动石头，测试 affordance 观察/互动学习；

@@ -1,0 +1,27 @@
+[future] latents torch.Size([80, 32, 64])
+[future] predictor step 1 mse=0.5374
+[future] predictor step 100 mse=0.0426
+[future] predictor step 200 mse=0.0184
+[future] predictor step 300 mse=0.0228
+[future] predictor step 400 mse=0.0130
+[future] predictor step 500 mse=0.0169
+[future] causal: {'rmse_all': 0.013895188458263874, 'rmse_visible': 0.00682179257273674, 'rmse_occluded': 0.028122305870056152}
+[future] oracle: {'rmse_all': 0.0068723708391189575, 'rmse_visible': 0.005453046411275864, 'rmse_occluded': 0.010890038684010506}
+[future] predicted: {'rmse_all': 0.013116844929754734, 'rmse_visible': 0.005619375500828028, 'rmse_occluded': 0.02729647047817707}
+{
+  "causal": {
+    "rmse_all": 0.013895188458263874,
+    "rmse_visible": 0.00682179257273674,
+    "rmse_occluded": 0.028122305870056152
+  },
+  "oracle": {
+    "rmse_all": 0.0068723708391189575,
+    "rmse_visible": 0.005453046411275864,
+    "rmse_occluded": 0.010890038684010506
+  },
+  "predicted": {
+    "rmse_all": 0.013116844929754734,
+    "rmse_visible": 0.005619375500828028,
+    "rmse_occluded": 0.02729647047817707
+  }
+}
