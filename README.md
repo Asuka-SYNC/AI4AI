@@ -461,7 +461,9 @@ architecture.
 A P0/P1 scaffold now exposes an arm with stereo vision, proprioception,
 touch/force, gravity/accelerometer/gyro and contact audio; see
 [`ARM_TESTBED.md`](ARM_TESTBED.md).  It is a sensor/actuator testbed, not yet the
-full learned fast/slow controller.
+full learned fast/slow controller; a P1 force-reflex / P2 slow scheduler skeleton
+is in `src/hjepa_lab/control/arm_reflex.py` (probe:
+`scripts/arm_fast_slow_probe.py`).
 
 ## What is borrowed from existing research code
 

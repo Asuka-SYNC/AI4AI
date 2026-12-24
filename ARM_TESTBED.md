@@ -56,3 +56,18 @@ Files:
 - `scripts/mujoco_arm_probe.py`
 - `artifacts/runs/arm_probe/metrics.json`
 - `artifacts/runs/arm_probe/stereo_frame.png`
+
+## P1/P2 control skeleton (initial attempt)
+
+`src/hjepa_lab/control/arm_reflex.py` now contains:
+
+- `FastReflex`: a force-limited joint-target selector (P1 skeleton);
+- `SlowWorkspace`: a slow target/override scheduler (P2 skeleton).
+
+`scripts/arm_fast_slow_probe.py` runs the arm with a slow approach/home schedule,
+with and without the fast force reflex.  In the current high-stiffness position
+servos, the reflex **does not yet reduce peak force** (it can even increase it
+because retraction causes another collision).  This is a controller/gain and
+contact-dynamics problem, not evidence for the architecture.  The next step is
+to move the low-level controller to torque/PD + gravity compensation and tune
+the reflex threshold with a realistic contact model.
