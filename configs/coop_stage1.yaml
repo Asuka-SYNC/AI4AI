@@ -1,0 +1,19 @@
+# Stage 1A: single agent in a 3-D height-map room.
+run_dir: artifacts/runs/coop_stage1
+seed: 0
+
+coop:
+  generations: 60
+  population: 64
+  hidden_dim: 256
+  n_layers: 2
+  elite_frac: 0.25
+  mutation_sigma: 0.08
+  max_steps: 60
+
+# environment scaffold
+world:
+  width: 6
+  height: 6
+  max_steps: 60
+  stage: stage1a

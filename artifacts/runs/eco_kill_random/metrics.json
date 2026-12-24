@@ -1,0 +1,142 @@
+{
+  "generations": [
+    {
+      "generation": 0,
+      "best_fitness": 0.2,
+      "mean_fitness": 0.19799999999999998,
+      "best_food": 0.0,
+      "best_kills": 0.0,
+      "best_survival": 1.0,
+      "mean_food": 0.0,
+      "mean_kills": 0.0,
+      "mean_survival": 1.0,
+      "train_loss": 0.8781989097595215,
+      "val_loss": 0.8041110783815384
+    },
+    {
+      "generation": 1,
+      "best_fitness": 0.2,
+      "mean_fitness": 0.19733333333333333,
+      "best_food": 0.0,
+      "best_kills": 0.0,
+      "best_survival": 1.0,
+      "mean_food": 0.0,
+      "mean_kills": 0.0,
+      "mean_survival": 1.0,
+      "train_loss": 0.5991279065608979,
+      "val_loss": 0.4942600354552269
+    },
+    {
+      "generation": 2,
+      "best_fitness": 0.2,
+      "mean_fitness": 0.19908333333333336,
+      "best_food": 0.0,
+      "best_kills": 0.0,
+      "best_survival": 1.0,
+      "mean_food": 0.0,
+      "mean_kills": 0.0,
+      "mean_survival": 1.0,
+      "train_loss": 0.4907847702503204,
+      "val_loss": 0.5238175988197327
+    },
+    {
+      "generation": 3,
+      "best_fitness": 0.2,
+      "mean_fitness": 0.19870833333333335,
+      "best_food": 0.0,
+      "best_kills": 0.0,
+      "best_survival": 1.0,
+      "mean_food": 0.0,
+      "mean_kills": 0.0,
+      "mean_survival": 1.0,
+      "train_loss": 0.45276408791542055,
+      "val_loss": 0.39037756621837616
+    },
+    {
+      "generation": 4,
+      "best_fitness": 0.2,
+      "mean_fitness": 0.19830729166666664,
+      "best_food": 0.0,
+      "best_kills": 0.0,
+      "best_survival": 1.0,
+      "mean_food": 0.0,
+      "mean_kills": 0.0,
+      "mean_survival": 0.9955729166666667,
+      "train_loss": 0.30375355035066604,
+      "val_loss": 0.18631059303879738
+    },
+    {
+      "generation": 5,
+      "best_fitness": 0.2,
+      "mean_fitness": 0.19895833333333335,
+      "best_food": 0.0,
+      "best_kills": 0.0,
+      "best_survival": 1.0,
+      "mean_food": 0.0,
+      "mean_kills": 0.0,
+      "mean_survival": 1.0,
+      "train_loss": 0.1415375530719757,
+      "val_loss": 0.09752500057220459
+    },
+    {
+      "generation": 6,
+      "best_fitness": 0.2,
+      "mean_fitness": 0.19762500000000002,
+      "best_food": 0.0,
+      "best_kills": 0.0,
+      "best_survival": 1.0,
+      "mean_food": 0.0,
+      "mean_kills": 0.0,
+      "mean_survival": 1.0,
+      "train_loss": 0.08205931633710861,
+      "val_loss": 0.06752434931695461
+    },
+    {
+      "generation": 7,
+      "best_fitness": 0.2,
+      "mean_fitness": 0.199375,
+      "best_food": 0.0,
+      "best_kills": 0.0,
+      "best_survival": 1.0,
+      "mean_food": 0.0,
+      "mean_kills": 0.0,
+      "mean_survival": 1.0,
+      "train_loss": 0.06303585581481456,
+      "val_loss": 0.05793409328907728
+    },
+    {
+      "generation": 8,
+      "best_fitness": 0.2,
+      "mean_fitness": 0.198875,
+      "best_food": 0.0,
+      "best_kills": 0.0,
+      "best_survival": 1.0,
+      "mean_food": 0.0,
+      "mean_kills": 0.0,
+      "mean_survival": 1.0,
+      "train_loss": 0.05590251386165619,
+      "val_loss": 0.055593060329556465
+    },
+    {
+      "generation": 9,
+      "best_fitness": 0.2,
+      "mean_fitness": 0.19883333333333333,
+      "best_food": 0.0,
+      "best_kills": 0.0,
+      "best_survival": 1.0,
+      "mean_food": 0.0,
+      "mean_kills": 0.0,
+      "mean_survival": 1.0,
+      "train_loss": 0.056826842576265336,
+      "val_loss": 0.05860776361078024
+    }
+  ],
+  "final_test": {
+    "fitness": 0.20000000000000004,
+    "food": 0.0,
+    "kills": 0.0,
+    "survival": 1.0,
+    "recorded": []
+  },
+  "best_fitness": 0.2
+}

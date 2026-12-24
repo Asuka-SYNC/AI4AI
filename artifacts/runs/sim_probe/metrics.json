@@ -1,0 +1,28 @@
+{
+  "mujoco": {
+    "steps": 1000,
+    "seconds": 0.004422171041369438,
+    "steps_per_sec": 226133.27043323146,
+    "contacts_last": 5,
+    "stone_position": [
+      0.20052360658353643,
+      -1.789177148179384e-18,
+      0.09989224457979733
+    ],
+    "rendered": true,
+    "render_error": null
+  },
+  "pybullet": {
+    "steps": 1000,
+    "seconds": 0.009147146716713905,
+    "steps_per_sec": 109323.7083617314,
+    "contacts_last": 1,
+    "stone_position": [
+      0.2695694236438001,
+      8.66947565815227e-05,
+      0.099989871049668
+    ],
+    "rendered": true,
+    "render_error": null
+  }
+}

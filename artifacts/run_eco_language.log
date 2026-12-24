@@ -1,0 +1,44 @@
+[lang] language=True obs_dim=55 population=48 generations=30
+[lang] gen 00 best_fitness=3.50 target=0.50 wrong=0.50
+[lang] gen 01 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 02 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 03 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 04 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 05 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 06 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 07 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 08 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 09 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 10 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 11 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 12 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 13 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 14 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 15 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 16 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 17 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 18 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 19 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 20 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 21 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 22 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 23 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 24 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 25 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 26 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 27 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 28 best_fitness=5.00 target=0.50 wrong=0.00
+[lang] gen 29 best_fitness=5.00 target=0.50 wrong=0.00
+{
+  "final_test": {
+    "fitness": 5.0,
+    "target_rate": 0.5,
+    "wrong_rate": 0.0,
+    "by_instruction": {
+      "0": 1.0,
+      "1": 0.0
+    }
+  },
+  "language": true
+}
+done: artifacts/runs/eco_language

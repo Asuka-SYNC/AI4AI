@@ -1,0 +1,110 @@
+{
+  "trials": 14,
+  "switch_goal_accuracy": 1.0,
+  "policy_success_after_switch": 0.5714285714285714,
+  "resume_goal_accuracy": 1.0,
+  "policy_success_after_resume": 0.5,
+  "records": [
+    {
+      "trial": 0,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 1,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 4,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 6,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 8,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 9,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 10,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 11,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 12,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 13,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 14,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 15,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 16,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 18,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    }
+  ],
+  "world_model": "artifacts/runs/reach/hjepa/checkpoints/best.pt",
+  "policy": "artifacts/runs/reach/policy/checkpoints/best.pt"
+}
+done: /home/Jingbo/ai/jepa/artifacts/runs/reach/reasoning_demo/closed_loop_metrics.json

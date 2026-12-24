@@ -1,0 +1,22 @@
+run_dir: artifacts/runs/stereo_occlusion
+seed: 0
+device: auto
+data_path: artifacts/data/stereo_occlusion.npz
+train:
+  train_episodes: 80
+  val_episodes: 20
+  seq_len: 16
+  batch_size: 16
+  steps: 500
+  lr: 5.0e-4
+  weight_decay: 1.0e-4
+  pos_weight: 10.0
+  jepa_weight: 1.0
+  vicreg_weight: 0.05
+model:
+  image_size: 64
+  embed_dim: 64
+  width: 16
+  n_layers: 2
+  n_heads: 4
+  max_len: 64

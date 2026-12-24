@@ -1,0 +1,18 @@
+{
+  "stereo": {
+    "mse_all_scaled": 0.0024521241954062133,
+    "mse_visible_scaled": 0.002337728231213987,
+    "mse_occluded_scaled": 0.0028823776869103313,
+    "rmse_all_raw": 0.012931586631919435,
+    "rmse_visible_raw": 0.012671991768057108,
+    "rmse_occluded_raw": 0.013948658787978702
+  },
+  "mono": {
+    "mse_all_scaled": 0.005366367963142693,
+    "mse_visible_scaled": 0.003775227954611182,
+    "mse_occluded_scaled": 0.01163807933917269,
+    "rmse_all_raw": 0.02196835343298366,
+    "rmse_visible_raw": 0.019579165885132192,
+    "rmse_occluded_raw": 0.02964004612298423
+  }
+}

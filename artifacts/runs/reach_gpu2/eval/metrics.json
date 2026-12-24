@@ -1,0 +1,354 @@
+{
+  "num_tasks": 20,
+  "fast_success_rate": 0.45,
+  "slow_success_rate": 0.05,
+  "gate_selected_success_rate": 0.35,
+  "gate_trigger_rate": 0.3,
+  "fast_avg_steps": 48.55,
+  "slow_avg_steps": 77.9,
+  "slow_avg_plans": 19.5,
+  "token_macro_accuracy": 0.2578125,
+  "gate_auc_fast_failure": 0.41414141414141414,
+  "tasks": [
+    {
+      "episode": 0,
+      "fast": {
+        "success": 0,
+        "steps": 80,
+        "length": 80
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.9743832945823669,
+      "gate_trigger": true,
+      "selected": "slow",
+      "selected_success": 0
+    },
+    {
+      "episode": 1,
+      "fast": {
+        "success": 1,
+        "steps": 9,
+        "length": 9
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.010789004154503345,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 1
+    },
+    {
+      "episode": 2,
+      "fast": {
+        "success": 0,
+        "steps": 80,
+        "length": 80
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 3.8917970408836045e-12,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 0
+    },
+    {
+      "episode": 3,
+      "fast": {
+        "success": 1,
+        "steps": 8,
+        "length": 8
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.9980016350746155,
+      "gate_trigger": true,
+      "selected": "slow",
+      "selected_success": 0
+    },
+    {
+      "episode": 4,
+      "fast": {
+        "success": 0,
+        "steps": 80,
+        "length": 80
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.0008625523187220097,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 0
+    },
+    {
+      "episode": 5,
+      "fast": {
+        "success": 0,
+        "steps": 80,
+        "length": 80
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.005986100994050503,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 0
+    },
+    {
+      "episode": 6,
+      "fast": {
+        "success": 1,
+        "steps": 3,
+        "length": 3
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.0004438124306034297,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 1
+    },
+    {
+      "episode": 7,
+      "fast": {
+        "success": 0,
+        "steps": 80,
+        "length": 80
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 1.0362434651675634e-12,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 0
+    },
+    {
+      "episode": 8,
+      "fast": {
+        "success": 1,
+        "steps": 8,
+        "length": 8
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.9999663829803467,
+      "gate_trigger": true,
+      "selected": "slow",
+      "selected_success": 0
+    },
+    {
+      "episode": 9,
+      "fast": {
+        "success": 1,
+        "steps": 7,
+        "length": 7
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.4004640281200409,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 1
+    },
+    {
+      "episode": 10,
+      "fast": {
+        "success": 0,
+        "steps": 80,
+        "length": 80
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.002917066914960742,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 0
+    },
+    {
+      "episode": 11,
+      "fast": {
+        "success": 0,
+        "steps": 80,
+        "length": 80
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.9491915106773376,
+      "gate_trigger": true,
+      "selected": "slow",
+      "selected_success": 0
+    },
+    {
+      "episode": 12,
+      "fast": {
+        "success": 1,
+        "steps": 10,
+        "length": 10
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 4.181559543070534e-09,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 1
+    },
+    {
+      "episode": 13,
+      "fast": {
+        "success": 1,
+        "steps": 11,
+        "length": 11
+      },
+      "slow": {
+        "success": 1,
+        "steps": 38,
+        "plans": 10
+      },
+      "gate_prob": 0.7295297980308533,
+      "gate_trigger": true,
+      "selected": "slow",
+      "selected_success": 1
+    },
+    {
+      "episode": 14,
+      "fast": {
+        "success": 1,
+        "steps": 14,
+        "length": 14
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.0002856426581274718,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 1
+    },
+    {
+      "episode": 15,
+      "fast": {
+        "success": 0,
+        "steps": 80,
+        "length": 80
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.8405527472496033,
+      "gate_trigger": true,
+      "selected": "slow",
+      "selected_success": 0
+    },
+    {
+      "episode": 16,
+      "fast": {
+        "success": 1,
+        "steps": 21,
+        "length": 21
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 2.647136057021271e-07,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 1
+    },
+    {
+      "episode": 17,
+      "fast": {
+        "success": 0,
+        "steps": 80,
+        "length": 80
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.002539405133575201,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 0
+    },
+    {
+      "episode": 18,
+      "fast": {
+        "success": 0,
+        "steps": 80,
+        "length": 80
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 2.30692322883419e-11,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 0
+    },
+    {
+      "episode": 19,
+      "fast": {
+        "success": 0,
+        "steps": 80,
+        "length": 80
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.0012866159668192267,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 0
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+[stage2] obs_dim=121 hidden=128 pop=48 gens=40
+[stage2] gen 00 best=-0.30 success=0.00 correct=0.00 wrong=0.00
+[stage2] gen 01 best=-0.30 success=0.00 correct=0.00 wrong=0.00
+[stage2] gen 02 best=0.20 success=0.00 correct=0.50 wrong=0.00
+[stage2] gen 03 best=0.20 success=0.00 correct=0.50 wrong=0.00
+[stage2] gen 04 best=0.45 success=0.00 correct=0.50 wrong=0.00
+[stage2] gen 05 best=0.45 success=0.00 correct=0.50 wrong=0.00
+[stage2] gen 06 best=5.07 success=0.50 correct=0.50 wrong=0.50
+[stage2] gen 07 best=5.07 success=0.50 correct=0.50 wrong=0.50
+[stage2] gen 08 best=5.07 success=0.50 correct=0.50 wrong=0.50
+[stage2] gen 09 best=6.05 success=0.50 correct=0.50 wrong=0.00
+[stage2] gen 10 best=6.05 success=0.50 correct=0.50 wrong=0.00
+[stage2] gen 11 best=6.05 success=0.50 correct=0.50 wrong=0.00
+[stage2] gen 12 best=6.06 success=0.50 correct=0.50 wrong=0.00
+[stage2] gen 13 best=6.06 success=0.50 correct=0.50 wrong=0.00
+[stage2] gen 14 best=6.06 success=0.50 correct=0.50 wrong=0.00
+[stage2] gen 15 best=6.06 success=0.50 correct=0.50 wrong=0.00
+[stage2] gen 16 best=6.06 success=0.50 correct=0.50 wrong=0.00
+[stage2] gen 17 best=6.06 success=0.50 correct=0.50 wrong=0.00
+[stage2] gen 18 best=6.06 success=0.50 correct=0.50 wrong=0.00
+[stage2] gen 19 best=6.06 success=0.50 correct=0.50 wrong=0.00
+[stage2] gen 20 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 21 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 22 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 23 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 24 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 25 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 26 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 27 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 28 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 29 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 30 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 31 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 32 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 33 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 34 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 35 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 36 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 37 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 38 best=6.88 success=0.50 correct=1.00 wrong=0.00
+[stage2] gen 39 best=6.88 success=0.50 correct=1.00 wrong=0.00
+{
+  "target_left": {
+    "step": 44,
+    "success": true,
+    "target_side": 0,
+    "leader": 0,
+    "stone_moves": 1,
+    "correct_pushes": 1,
+    "wrong_pushes": 0,
+    "max_height": 2,
+    "fitness": 12.56,
+    "done": true
+  },
+  "target_right": {
+    "step": 80,
+    "success": false,
+    "target_side": 1,
+    "leader": 0,
+    "stone_moves": 1,
+    "correct_pushes": 1,
+    "wrong_pushes": 0,
+    "max_height": 0,
+    "fitness": 1.2,
+    "done": true
+  },
+  "message_ablation_left": {
+    "step": 80,
+    "success": false,
+    "target_side": 0,
+    "leader": 0,
+    "stone_moves": 0,
+    "correct_pushes": 0,
+    "wrong_pushes": 0,
+    "max_height": 0,
+    "fitness": -0.8,
+    "done": true
+  },
+  "message_ablation_right": {
+    "step": 80,
+    "success": false,
+    "target_side": 1,
+    "leader": 0,
+    "stone_moves": 1,
+    "correct_pushes": 1,
+    "wrong_pushes": 0,
+    "max_height": 0,
+    "fitness": 1.2,
+    "done": true
+  },
+  "role_swapped_left": {
+    "step": 80,
+    "success": false,
+    "target_side": 0,
+    "leader": 1,
+    "stone_moves": 1,
+    "correct_pushes": 1,
+    "wrong_pushes": 0,
+    "max_height": 0,
+    "fitness": 1.2,
+    "done": true
+  }
+}
+done: artifacts/runs/coop_stage2

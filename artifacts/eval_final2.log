@@ -1,0 +1,25 @@
+[evaluate] device=cpu, tasks=8, dataset=artifacts/data/reach_val.npz
+[evaluate] loaded world=artifacts/runs/reach/hjepa/checkpoints/best.pt, policy=artifacts/runs/reach/policy/checkpoints/best.pt
+[evaluate] loaded gate=artifacts/runs/reach/gate/checkpoints/best.pt (val_auc=0.5086206896551724)
+[evaluate] token controller macro-action accuracy=0.156
+[evaluate] task 1/8 ep=0: fast=1 slow=0 gate_p=0.207 selected=fast
+[evaluate] task 2/8 ep=1: fast=1 slow=0 gate_p=0.142 selected=fast
+[evaluate] task 3/8 ep=2: fast=1 slow=0 gate_p=0.445 selected=fast
+[evaluate] task 4/8 ep=3: fast=1 slow=0 gate_p=0.306 selected=fast
+[evaluate] task 5/8 ep=4: fast=1 slow=0 gate_p=0.636 selected=slow
+[evaluate] task 6/8 ep=5: fast=1 slow=0 gate_p=0.038 selected=fast
+[evaluate] task 7/8 ep=6: fast=1 slow=0 gate_p=0.477 selected=fast
+[evaluate] task 8/8 ep=7: fast=1 slow=0 gate_p=0.209 selected=fast
+{
+  "num_tasks": 8,
+  "fast_success_rate": 1.0,
+  "slow_success_rate": 0.0,
+  "gate_selected_success_rate": 0.875,
+  "gate_trigger_rate": 0.125,
+  "fast_avg_steps": 11.25,
+  "slow_avg_steps": 80.0,
+  "slow_avg_plans": 20.0,
+  "token_macro_accuracy": 0.15625,
+  "gate_auc_fast_failure": NaN
+}
+done: artifacts/runs/reach/eval/metrics.json

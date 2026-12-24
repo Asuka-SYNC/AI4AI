@@ -1,0 +1,175 @@
+# CPU smoke pipeline for the 2-D pixel world.
+# Run from the repository root:
+#   PYTHONPATH=src .venv/bin/python scripts/train_jepa.py --config configs/smoke.yaml --override mode=action_free --override init_checkpoint=null
+# See scripts/run_smoke.sh for the full sequence.
+run_dir: artifacts/runs/smoke
+seed: 0
+device: auto
+batch_size: 16
+num_threads: 32
+amp: false
+tensorboard: false
+init_checkpoint: artifacts/runs/smoke/jepa_action_free/checkpoints/best.pt
+
+data:
+  train_path: artifacts/data/train.npz
+  val_path: artifacts/data/val.npz
+  task: push
+  frames: 5
+  max_train_episodes: null
+  max_val_episodes: null
+
+model:
+  image_size: 48
+  embed_dim: 128
+  action_emb_dim: 64
+  action_hidden_dim: 128
+  latent_hidden_dim: 256
+  idm_hidden_dim: 256
+  idm_loss_weight: 1.0
+  detach_idm_inputs: false
+  ema_decay: 0.99
+  use_ema_target: false
+  rollout_n: 4
+  rollout_weight: 0.5
+  vicreg_weight: 0.05
+  cov_weight: 0.04
+  state_dim: 10
+  aux_state_weight: 5.0
+  state_hidden_dim: 256
+  proprio_dim: 4
+  proprio_hidden_dim: 64
+  encoder:
+    type: cnn
+    width: 32
+  predictor:
+    d_model: 128
+    n_layers: 2
+    n_heads: 4
+    mlp_ratio: 2.0
+    dropout: 0.0
+    max_len: 128
+
+jepa_train:
+  max_steps: 200
+  lr: 5.0e-4
+  weight_decay: 0.01
+  grad_clip: 1.0
+  warmup_steps: 20
+  min_lr_ratio: 0.05
+  log_every: 20
+  eval_every: 100
+  save_every: 100
+
+hierarchy:
+  stride: 4
+  level2_history: 2
+  level2_embed_dim: 128
+  level2_loss_weight: 1.0
+  level2_rollout_n: 2
+  init_level1: artifacts/runs/smoke/jepa_action_conditioned/checkpoints/best.pt
+
+hierarchy_train:
+  max_steps: 200
+  lr: 5.0e-4
+  weight_decay: 0.01
+  grad_clip: 1.0
+  warmup_steps: 20
+  min_lr_ratio: 0.05
+  log_every: 20
+  eval_every: 100
+  save_every: 100
+  batch_size: 8
+  val_batch_size: 8
+
+idm:
+  init_checkpoint: artifacts/runs/smoke/jepa_action_conditioned/checkpoints/best.pt
+
+idm_train:
+  max_steps: 200
+  lr: 5.0e-4
+  weight_decay: 0.01
+  grad_clip: 1.0
+  warmup_steps: 20
+  min_lr_ratio: 0.05
+  log_every: 20
+  eval_every: 100
+  save_every: 100
+  label_frac: 0.05
+
+policy:
+  world_model: artifacts/runs/smoke/hjepa/checkpoints/best.pt
+  current_level: 1
+  goal_level: 2
+  horizon: 4
+  n_members: 3
+  hidden_dim: 256
+  n_layers: 3
+  dropout: 0.1
+  source: expert
+
+policy_train:
+  max_steps: 300
+  lr: 1.0e-3
+  weight_decay: 0.01
+  grad_clip: 1.0
+  warmup_steps: 20
+  min_lr_ratio: 0.05
+  log_every: 20
+  eval_every: 100
+  save_every: 100
+  batch_size: 32
+
+token_controller:
+  d_model: 128
+  n_layers: 2
+  n_heads: 4
+  max_len: 64
+  dropout: 0.1
+  n_tokens: 4
+  codebook_size: 64
+  plan_len: 4
+
+token_train:
+  vq_max_steps: 200
+  controller_max_steps: 200
+  lr: 5.0e-4
+  weight_decay: 0.01
+  grad_clip: 1.0
+  log_every: 20
+  save_every: 100
+  batch_size: 32
+  world_model: artifacts/runs/smoke/hjepa/checkpoints/best.pt
+
+gate:
+  hidden_dim: 128
+  n_layers: 2
+  dropout: 0.0
+  threshold: 0.5
+  world_model: artifacts/runs/smoke/hjepa/checkpoints/best.pt
+  policy: artifacts/runs/smoke/policy/checkpoints/best.pt
+  features: []
+
+gate_train:
+  max_steps: 200
+  lr: 1.0e-3
+  weight_decay: 0.01
+  grad_clip: 1.0
+  log_every: 20
+  save_every: 100
+  batch_size: 64
+  num_collect_episodes: 200
+  slow_min_success_improvement: 0.0
+
+eval:
+  split: val
+  num_tasks: 6
+  max_episodes: null
+  policy_replan_every: 1
+  planner_samples: 24
+  planner_iters: 1
+  planner_topk: 6
+  planner_horizon: 1
+  planner_level1_horizon: 4
+  planner_seed: 0
+  gate_threshold: 0.5

@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: hjepa-lab
+Version: 0.1.0
+Summary: A compact hierarchical JEPA / IDM / metacognitive-gate research testbed
+Requires-Python: >=3.11
+Requires-Dist: torch
+Requires-Dist: numpy
+Requires-Dist: pyyaml
+Requires-Dist: einops
+Requires-Dist: matplotlib
+Requires-Dist: tensorboard
+Requires-Dist: tqdm
+Requires-Dist: h5py
+Requires-Dist: scipy

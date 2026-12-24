@@ -1,0 +1,31 @@
+[train_gate] device=cpu
+[train_gate] loaded world=artifacts/runs/reach/hjepa/checkpoints/best.pt, policy=artifacts/runs/reach/policy/checkpoints/best.pt
+[train_gate] 20/198 episodes: fast success=0.95
+[train_gate] 40/198 episodes: fast success=0.93
+[train_gate] 60/198 episodes: fast success=0.90
+[train_gate] 80/198 episodes: fast success=0.91
+[train_gate] 100/198 episodes: fast success=0.90
+[train_gate] 120/198 episodes: fast success=0.92
+[train_gate] 140/198 episodes: fast success=0.92
+[train_gate] 160/198 episodes: fast success=0.92
+[train_gate] 180/198 episodes: fast success=0.92
+[train_gate] 20/33 episodes: fast success=0.85
+[train_gate] train episodes=198 fast_success=0.924 positives=15
+[train_gate] val episodes=33 fast_success=0.879 positives=4
+[train_gate] gate parameters=18,195, feature_dim=9
+[gate] step 1/200 loss=1.5706
+[gate] step 20/200 loss=0.9051
+[gate] step 40/200 loss=0.6775
+[gate] step 50: train_acc=0.859 val_acc=0.636 train_auc=0.893 val_auc=0.509
+[gate] step 60/200 loss=0.7127
+[gate] step 80/200 loss=0.5095
+[gate] step 100/200 loss=0.3862
+[gate] step 100: train_acc=0.843 val_acc=0.697 train_auc=0.940 val_auc=0.491
+[gate] step 120/200 loss=0.3591
+[gate] step 140/200 loss=0.1418
+[gate] step 150: train_acc=0.899 val_acc=0.667 train_auc=0.959 val_auc=0.422
+[gate] step 160/200 loss=0.2847
+[gate] step 180/200 loss=0.4133
+[gate] step 200/200 loss=0.3190
+[gate] step 200: train_acc=0.909 val_acc=0.758 train_auc=0.973 val_auc=0.457
+done: artifacts/runs/reach/gate

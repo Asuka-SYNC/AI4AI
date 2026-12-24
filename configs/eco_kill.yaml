@@ -1,0 +1,58 @@
+# Controlled stone-kill curriculum: stationary predator, no food, high kill reward.
+run_dir: artifacts/runs/eco_kill
+seed: 0
+device: auto
+num_threads: 32
+
+eco:
+  generations: 30
+  population: 48
+  eval_seeds: [0, 1]
+  max_steps: 80
+  elite_frac: 0.25
+  mutation_sigma: 0.08
+  record_elites: 4
+  world_model_steps: 10
+  world_model_batch: 8
+  world_model_seq: 5
+  world_model_lr: 5.0e-4
+  n_food: 0
+  n_predators: 1
+  n_stones: 1
+  n_trees: 0
+  fixed_kill_layout: true
+  predator_chase: false
+  predator_speed_scale: 0.0
+  observe_events: true
+  fitness_food_weight: 0.0
+  fitness_kill_weight: 10.0
+  fitness_health_weight: 0.1
+  fitness_energy_weight: 0.0
+  fitness_survival_weight: 0.1
+
+model:
+  image_size: 32
+  embed_dim: 64
+  action_emb_dim: 32
+  action_hidden_dim: 64
+  latent_hidden_dim: 128
+  ema_decay: 0.99
+  use_ema_target: false
+  rollout_n: 0
+  rollout_weight: 0.0
+  vicreg_weight: 0.05
+  cov_weight: 0.04
+  state_dim: 0
+  aux_state_weight: 0.0
+  proprio_dim: 0
+  proprio_hidden_dim: 32
+  encoder:
+    type: cnn
+    width: 16
+  predictor:
+    d_model: 64
+    n_layers: 1
+    n_heads: 2
+    mlp_ratio: 2.0
+    dropout: 0.0
+    max_len: 64

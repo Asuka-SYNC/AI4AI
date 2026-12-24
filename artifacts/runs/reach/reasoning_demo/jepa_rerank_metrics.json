@@ -1,0 +1,10 @@
+{
+  "episodes": 20,
+  "base_success": 0.9,
+  "jepa_rerank_success": 0.85,
+  "base_mean_steps": 19.0,
+  "jepa_rerank_mean_steps": 22.25,
+  "candidates": 8,
+  "world_model": "artifacts/runs/reach/hjepa/checkpoints/best.pt",
+  "policy": "artifacts/runs/reach/policy/checkpoints/best.pt"
+}

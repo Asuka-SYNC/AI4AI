@@ -1,0 +1,228 @@
+{
+  "trials": 31,
+  "switch_goal_accuracy": 1.0,
+  "policy_success_after_switch": 0.5483870967741935,
+  "resume_goal_accuracy": 1.0,
+  "policy_success_after_resume": 0.4838709677419355,
+  "records": [
+    {
+      "trial": 0,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 1,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 4,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 6,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 8,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 9,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 10,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 11,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 12,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 13,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 14,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 15,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 16,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 18,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 21,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 23,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 24,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 25,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 26,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 27,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 28,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 29,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 30,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 31,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 32,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 33,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 34,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    },
+    {
+      "trial": 35,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 37,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 38,
+      "b_goal_ok": true,
+      "b_policy_ok": true,
+      "a_goal_ok": true,
+      "a_policy_ok": true
+    },
+    {
+      "trial": 39,
+      "b_goal_ok": true,
+      "b_policy_ok": false,
+      "a_goal_ok": true,
+      "a_policy_ok": false
+    }
+  ],
+  "world_model": "artifacts/runs/reach/hjepa/checkpoints/best.pt",
+  "policy": "artifacts/runs/reach/policy/checkpoints/best.pt"
+}

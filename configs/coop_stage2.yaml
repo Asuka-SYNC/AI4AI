@@ -1,0 +1,20 @@
+# Stage 2: two-agent heavy-stone cooperation with 12 communication channels.
+run_dir: artifacts/runs/coop_stage2
+seed: 0
+
+coop:
+  generations: 40
+  population: 48
+  hidden_dim: 128
+  n_layers: 2
+  elite_frac: 0.25
+  mutation_sigma: 0.08
+  max_steps: 80
+
+world:
+  width: 7
+  height: 5
+  max_steps: 80
+  n_agents: 2
+  n_messages: 12
+  leader_fixed: true

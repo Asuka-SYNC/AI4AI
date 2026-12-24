@@ -1,0 +1,15 @@
+# Grounded instruction following: teacher says "kill red" or "kill purple".
+run_dir: artifacts/runs/eco_language
+seed: 0
+device: cpu
+num_threads: 32
+
+eco:
+  generations: 30
+  population: 48
+  eval_seeds: [0, 1]
+  test_seeds: [100, 101]
+  max_steps: 80
+  elite_frac: 0.25
+  mutation_sigma: 0.10
+  use_language: true

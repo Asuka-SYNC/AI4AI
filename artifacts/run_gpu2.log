@@ -1,0 +1,219 @@
+[1/8] action-free JEPA pretraining (DDP x2)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[train_jepa] rank=0/2 device=cuda:0 distributed=True
+[jepa_action_free] parameters=5,410,354 trainable=3,258,290
+[action_free] step 1/2000 loss=3.0240 pred=1.2995 reg=0.0172 lr=6.00e-06
+[action_free] step 250/2000 loss=0.2428 pred=0.1256 reg=0.0236 lr=2.96e-04
+[action_free] step 500/2000 loss=0.1589 pred=0.0777 reg=0.0197 lr=2.70e-04
+[action_free] val step 500: {"loss": 0.222, "pred_loss": 0.1036, "reg_loss": 0.0224, "state_loss": 0.0036, "rollout_loss": 0.1558}
+[action_free] step 750/2000 loss=0.1145 pred=0.0545 reg=0.0173 lr=2.25e-04
+[action_free] step 1000/2000 loss=0.1083 pred=0.0508 reg=0.0173 lr=1.69e-04
+[action_free] val step 1000: {"loss": 0.2367, "pred_loss": 0.1062, "reg_loss": 0.0218, "state_loss": 0.0035, "rollout_loss": 0.1818}
+[action_free] step 1250/2000 loss=0.1052 pred=0.0495 reg=0.0156 lr=1.11e-04
+[action_free] step 1500/2000 loss=0.0992 pred=0.0475 reg=0.0167 lr=6.09e-05
+[action_free] val step 1500: {"loss": 0.278, "pred_loss": 0.1206, "reg_loss": 0.0218, "state_loss": 0.0046, "rollout_loss": 0.2257}
+[action_free] step 1750/2000 loss=0.0929 pred=0.0458 reg=0.0158 lr=2.69e-05
+[action_free] step 2000/2000 loss=0.1022 pred=0.0507 reg=0.0163 lr=1.50e-05
+[action_free] val step 2000: {"loss": 0.3282, "pred_loss": 0.1487, "reg_loss": 0.0197, "state_loss": 0.0045, "rollout_loss": 0.2745}
+done: artifacts/runs/reach_gpu2/jepa_action_free
+[2/8] action-conditioned JEPA (DDP x2)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[train_jepa] rank=0/2 device=cuda:0 distributed=True
+[load_partial] artifacts/runs/reach_gpu2/jepa_action_free/checkpoints/best.pt: missing=8 unexpected=0
+  missing: ['action_encoder.net.0.weight', 'action_encoder.net.0.bias', 'action_encoder.net.1.weight', 'action_encoder.net.1.bias', 'action_encoder.net.3.weight', 'action_encoder.net.3.bias', 'action_encoder.net.4.weight', 'action_encoder.net.4.bias'] 
+[load_partial] artifacts/runs/reach_gpu2/jepa_action_free/checkpoints/best.pt: missing=8 unexpected=0
+  missing: ['action_encoder.net.0.weight', 'action_encoder.net.0.bias', 'action_encoder.net.1.weight', 'action_encoder.net.1.bias', 'action_encoder.net.3.weight', 'action_encoder.net.3.bias', 'action_encoder.net.4.weight', 'action_encoder.net.4.bias'] 
+[jepa_action_conditioned] parameters=5,429,654 trainable=3,277,590
+[action_conditioned] step 1/2000 loss=0.6059 pred=0.2563 reg=0.0186 lr=6.00e-06
+[action_conditioned] step 250/2000 loss=0.1390 pred=0.0657 reg=0.0194 lr=2.96e-04
+[action_conditioned] step 500/2000 loss=0.1181 pred=0.0524 reg=0.0176 lr=2.70e-04
+[action_conditioned] val step 500: {"loss": 0.2319, "pred_loss": 0.0992, "reg_loss": 0.0205, "state_loss": 0.0038, "rollout_loss": 0.1859}
+[action_conditioned] step 750/2000 loss=0.1074 pred=0.0471 reg=0.0161 lr=2.25e-04
+[action_conditioned] step 1000/2000 loss=0.0927 pred=0.0412 reg=0.0171 lr=1.69e-04
+[action_conditioned] val step 1000: {"loss": 0.2437, "pred_loss": 0.1061, "reg_loss": 0.0202, "state_loss": 0.0031, "rollout_loss": 0.2032}
+[action_conditioned] step 1250/2000 loss=0.0915 pred=0.0414 reg=0.0151 lr=1.11e-04
+[action_conditioned] step 1500/2000 loss=0.0909 pred=0.0422 reg=0.0166 lr=6.09e-05
+[action_conditioned] val step 1500: {"loss": 0.2988, "pred_loss": 0.122, "reg_loss": 0.0214, "state_loss": 0.005, "rollout_loss": 0.2606}
+[action_conditioned] step 1750/2000 loss=0.0840 pred=0.0405 reg=0.0150 lr=2.69e-05
+[action_conditioned] step 2000/2000 loss=0.0923 pred=0.0446 reg=0.0154 lr=1.50e-05
+[action_conditioned] val step 2000: {"loss": 0.3589, "pred_loss": 0.1498, "reg_loss": 0.019, "state_loss": 0.0056, "rollout_loss": 0.324}
+done: artifacts/runs/reach_gpu2/jepa_action_conditioned
+[3/8] IDM-JEPA (DDP x2)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[train_idm] rank=0/2 device=cuda:0 distributed=True
+[load_partial] artifacts/runs/reach_gpu2/jepa_action_conditioned/checkpoints/best.pt: missing=8 unexpected=0
+  missing: ['idm.net.0.weight', 'idm.net.0.bias', 'idm.net.1.weight', 'idm.net.1.bias', 'idm.net.3.weight', 'idm.net.3.bias', 'idm.net.5.weight', 'idm.net.5.bias'] 
+[load_partial] artifacts/runs/reach_gpu2/jepa_action_conditioned/checkpoints/best.pt: missing=8 unexpected=0
+  missing: ['idm.net.0.weight', 'idm.net.0.bias', 'idm.net.1.weight', 'idm.net.1.bias', 'idm.net.3.weight', 'idm.net.3.bias', 'idm.net.5.weight', 'idm.net.5.bias'] 
+[idm_jepa] parameters=5,726,872 trainable=3,574,808
+[idm] step 1/2000 loss=0.6058 idm=0.5310 labels=0.039
+[idm] step 250/2000 loss=0.0699 idm=0.0155 labels=0.047
+[idm] step 500/2000 loss=0.0703 idm=0.0244 labels=0.055
+[idm] val step 500: {"loss": 0.1561, "pred_loss": 0.0536, "reg_loss": 0.0243, "idm_loss": 0.0662, "state_loss": 0.0024}
+[idm] step 750/2000 loss=0.1116 idm=0.0670 labels=0.062
+[idm] step 1000/2000 loss=0.0525 idm=0.0140 labels=0.070
+[idm] val step 1000: {"loss": 0.1486, "pred_loss": 0.0663, "reg_loss": 0.0231, "idm_loss": 0.0478, "state_loss": 0.0023}
+[idm] step 1250/2000 loss=0.0526 idm=0.0027 labels=0.062
+[idm] step 1500/2000 loss=0.0556 idm=0.0125 labels=0.047
+[idm] val step 1500: {"loss": 0.194, "pred_loss": 0.0907, "reg_loss": 0.0238, "idm_loss": 0.0654, "state_loss": 0.0028}
+[idm] step 1750/2000 loss=0.0584 idm=0.0228 labels=0.086
+[idm] step 2000/2000 loss=0.0779 idm=0.0367 labels=0.078
+[idm] val step 2000: {"loss": 0.1737, "pred_loss": 0.0904, "reg_loss": 0.024, "idm_loss": 0.0463, "state_loss": 0.0026}
+done: artifacts/runs/reach_gpu2/idm_jepa
+[4/8] hierarchical JEPA (DDP x2)
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+[train_hjepa] rank=0/2 device=cuda:0 distributed=True
+[init] level1 from artifacts/runs/reach_gpu2/jepa_action_conditioned/checkpoints/best.pt: missing=0 unexpected=0
+[hjepa] parameters=6,834,832 trainable=4,533,968
+[hjepa] step 1/2000 loss=2.5645 l1=0.1395 l2=2.4250
+[hjepa] step 250/2000 loss=0.2072 l1=0.0914 l2=0.1158
+[hjepa] step 500/2000 loss=0.1406 l1=0.0743 l2=0.0663
+[hjepa] val step 500: {"loss": 0.3318, "level1": 0.1755, "level2": 0.1563, "level1_pred": 0.0661, "level2_pred": 0.1017, "level1_reg": 0.0245, "level2_reg": 0.0258, "level1_state": 0.0051, "level2_state": 0.0058}
+[hjepa] step 750/2000 loss=0.1281 l1=0.0696 l2=0.0586
+[hjepa] step 1000/2000 loss=0.1030 l1=0.0561 l2=0.0469
+[hjepa] val step 1000: {"loss": 0.3482, "level1": 0.1776, "level2": 0.1706, "level1_pred": 0.072, "level2_pred": 0.1225, "level1_reg": 0.0244, "level2_reg": 0.0252, "level1_state": 0.0039, "level2_state": 0.0046}
+[hjepa] step 1250/2000 loss=0.0990 l1=0.0545 l2=0.0444
+[hjepa] step 1500/2000 loss=0.1041 l1=0.0538 l2=0.0503
+[hjepa] val step 1500: {"loss": 0.415, "level1": 0.1892, "level2": 0.2258, "level1_pred": 0.0785, "level2_pred": 0.1726, "level1_reg": 0.0245, "level2_reg": 0.025, "level1_state": 0.0049, "level2_state": 0.0057}
+[hjepa] step 1750/2000 loss=0.1004 l1=0.0550 l2=0.0454
+[hjepa] step 2000/2000 loss=0.0886 l1=0.0496 l2=0.0390
+[hjepa] val step 2000: {"loss": 0.4615, "level1": 0.2237, "level2": 0.2377, "level1_pred": 0.084, "level2_pred": 0.1697, "level1_reg": 0.0256, "level2_reg": 0.0269, "level1_state": 0.0077, "level2_state": 0.0082}
+done: artifacts/runs/reach_gpu2/hjepa
+[5/8] fast policy (GPU 0)
+[train_policy] device=cuda
+[train_policy] loaded world model artifacts/runs/reach_gpu2/hjepa/checkpoints/best.pt: missing=0 unexpected=0
+[train_policy] policy parameters=1,169,960, horizon=4, current_level=1, goal_level=2
+[policy] step 1/1000 loss=0.5150
+[policy] step 250/1000 loss=0.0217
+[policy] val step 250: loss=0.0837
+[policy] step 500/1000 loss=0.0175
+[policy] val step 500: loss=0.0790
+[policy] step 750/1000 loss=0.0044
+[policy] val step 750: loss=0.0826
+[policy] step 1000/1000 loss=0.0160
+[policy] val step 1000: loss=0.0799
+done: artifacts/runs/reach_gpu2/policy
+[6/8] tokenizer/controller (GPU 0)
+[train_tokens] device=cuda
+[train_tokens] loaded world model: missing=0 unexpected=0
+[train_tokens] VQ parameters=102,208
+[vq] step 1/1000 loss=2.4524 recon=1.1154
+[vq] step 250/1000 loss=1.7599 recon=0.5354
+[vq] step 500/1000 loss=1.7324 recon=0.5863
+[vq] step 750/1000 loss=1.6164 recon=0.5417
+[vq] step 1000/1000 loss=1.5988 recon=0.5662
+[train_tokens] token controller parameters=920,265
+[token] step 1/2000 loss=2.2979 train_acc=0.238 val_acc=0.195
+[token] step 250/2000 loss=0.6442 train_acc=0.730 val_acc=0.188
+[token] step 500/2000 loss=0.4771 train_acc=0.797 val_acc=0.168
+[token] step 750/2000 loss=0.5899 train_acc=0.742 val_acc=0.223
+[token] step 1000/2000 loss=0.4293 train_acc=0.793 val_acc=0.215
+[token] step 1250/2000 loss=0.4036 train_acc=0.832 val_acc=0.191
+[token] step 1500/2000 loss=0.6034 train_acc=0.789 val_acc=0.184
+[token] step 1750/2000 loss=0.4637 train_acc=0.797 val_acc=0.211
+[token] step 2000/2000 loss=0.5937 train_acc=0.730 val_acc=0.203
+done: artifacts/runs/reach_gpu2/tokens (macro-action token accuracy 0.215)
+[7/8] metacognitive gate (GPU 0)
+[train_gate] device=cuda
+[train_gate] loaded world=artifacts/runs/reach_gpu2/hjepa/checkpoints/best.pt, policy=artifacts/runs/reach_gpu2/policy/checkpoints/best.pt
+[train_gate] 20/198 episodes: fast success=1.00
+[train_gate] 40/198 episodes: fast success=0.95
+[train_gate] 60/198 episodes: fast success=0.90
+[train_gate] 80/198 episodes: fast success=0.88
+[train_gate] 100/198 episodes: fast success=0.89
+[train_gate] 120/198 episodes: fast success=0.90
+[train_gate] 140/198 episodes: fast success=0.91
+[train_gate] 160/198 episodes: fast success=0.91
+[train_gate] 180/198 episodes: fast success=0.91
+[train_gate] 20/33 episodes: fast success=0.40
+[train_gate] train episodes=198 fast_success=0.914 positives=17
+[train_gate] val episodes=33 fast_success=0.515 positives=16
+[train_gate] gate parameters=18,195, feature_dim=9
+[gate] step 1/500 loss=1.4797
+[gate] step 20/500 loss=0.4496
+[gate] step 40/500 loss=0.3191
+[gate] step 50: train_acc=0.914 val_acc=0.485 train_auc=0.961 val_auc=0.360
+[gate] step 60/500 loss=0.3905
+[gate] step 80/500 loss=0.2547
+[gate] step 100/500 loss=0.2494
+[gate] step 100: train_acc=0.914 val_acc=0.485 train_auc=0.973 val_auc=0.397
+[gate] step 120/500 loss=0.2618
+[gate] step 140/500 loss=0.3514
+[gate] step 150: train_acc=0.924 val_acc=0.515 train_auc=0.983 val_auc=0.397
+[gate] step 160/500 loss=0.3361
+[gate] step 180/500 loss=0.2208
+[gate] step 200/500 loss=0.1862
+[gate] step 200: train_acc=0.934 val_acc=0.424 train_auc=0.991 val_auc=0.408
+[gate] step 220/500 loss=0.0803
+[gate] step 240/500 loss=0.1692
+[gate] step 250: train_acc=0.949 val_acc=0.455 train_auc=0.995 val_auc=0.412
+[gate] step 260/500 loss=0.1467
+[gate] step 280/500 loss=0.0582
+[gate] step 300/500 loss=0.0674
+[gate] step 300: train_acc=0.965 val_acc=0.455 train_auc=0.997 val_auc=0.412
+[gate] step 320/500 loss=0.0831
+[gate] step 340/500 loss=0.1073
+[gate] step 350: train_acc=0.985 val_acc=0.455 train_auc=0.999 val_auc=0.430
+[gate] step 360/500 loss=0.0699
+[gate] step 380/500 loss=0.0523
+[gate] step 400/500 loss=0.0178
+[gate] step 400: train_acc=0.990 val_acc=0.455 train_auc=1.000 val_auc=0.430
+[gate] step 420/500 loss=0.0323
+[gate] step 440/500 loss=0.0416
+[gate] step 450: train_acc=0.995 val_acc=0.485 train_auc=1.000 val_auc=0.434
+[gate] step 460/500 loss=0.0309
+[gate] step 480/500 loss=0.0197
+[gate] step 500/500 loss=0.0060
+[gate] step 500: train_acc=0.995 val_acc=0.515 train_auc=1.000 val_auc=0.434
+done: artifacts/runs/reach_gpu2/gate
+[8/8] evaluation (GPU 0)
+[evaluate] device=cuda, tasks=20, dataset=artifacts/data/reach_val.npz
+[evaluate] loaded world=artifacts/runs/reach_gpu2/hjepa/checkpoints/best.pt, policy=artifacts/runs/reach_gpu2/policy/checkpoints/best.pt
+[evaluate] loaded gate=artifacts/runs/reach_gpu2/gate/checkpoints/best.pt (val_auc=0.4338235294117647)
+[evaluate] token controller macro-action accuracy=0.258
+[evaluate] task 1/20 ep=0: fast=0 slow=0 gate_p=0.974 selected=slow
+[evaluate] task 2/20 ep=1: fast=1 slow=0 gate_p=0.011 selected=fast
+[evaluate] task 3/20 ep=2: fast=0 slow=0 gate_p=0.000 selected=fast
+[evaluate] task 4/20 ep=3: fast=1 slow=0 gate_p=0.998 selected=slow
+[evaluate] task 5/20 ep=4: fast=0 slow=0 gate_p=0.001 selected=fast
+[evaluate] task 6/20 ep=5: fast=0 slow=0 gate_p=0.006 selected=fast
+[evaluate] task 7/20 ep=6: fast=1 slow=0 gate_p=0.000 selected=fast
+[evaluate] task 8/20 ep=7: fast=0 slow=0 gate_p=0.000 selected=fast
+[evaluate] task 9/20 ep=8: fast=1 slow=0 gate_p=1.000 selected=slow
+[evaluate] task 10/20 ep=9: fast=1 slow=0 gate_p=0.400 selected=fast
+[evaluate] task 11/20 ep=10: fast=0 slow=0 gate_p=0.003 selected=fast
+[evaluate] task 12/20 ep=11: fast=0 slow=0 gate_p=0.949 selected=slow
+[evaluate] task 13/20 ep=12: fast=1 slow=0 gate_p=0.000 selected=fast
+[evaluate] task 14/20 ep=13: fast=1 slow=1 gate_p=0.730 selected=slow
+[evaluate] task 15/20 ep=14: fast=1 slow=0 gate_p=0.000 selected=fast
+[evaluate] task 16/20 ep=15: fast=0 slow=0 gate_p=0.841 selected=slow
+[evaluate] task 17/20 ep=16: fast=1 slow=0 gate_p=0.000 selected=fast
+[evaluate] task 18/20 ep=17: fast=0 slow=0 gate_p=0.003 selected=fast
+[evaluate] task 19/20 ep=18: fast=0 slow=0 gate_p=0.000 selected=fast
+[evaluate] task 20/20 ep=19: fast=0 slow=0 gate_p=0.001 selected=fast
+{
+  "num_tasks": 20,
+  "fast_success_rate": 0.45,
+  "slow_success_rate": 0.05,
+  "gate_selected_success_rate": 0.35,
+  "gate_trigger_rate": 0.3,
+  "fast_avg_steps": 48.55,
+  "slow_avg_steps": 77.9,
+  "slow_avg_plans": 19.5,
+  "token_macro_accuracy": 0.2578125,
+  "gate_auc_fast_failure": 0.41414141414141414
+}
+done: artifacts/runs/reach_gpu2/eval/metrics.json
+dual-GPU pipeline complete

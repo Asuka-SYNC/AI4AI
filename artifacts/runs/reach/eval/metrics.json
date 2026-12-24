@@ -1,0 +1,150 @@
+{
+  "num_tasks": 8,
+  "fast_success_rate": 1.0,
+  "slow_success_rate": 0.0,
+  "gate_selected_success_rate": 0.875,
+  "gate_trigger_rate": 0.125,
+  "fast_avg_steps": 11.25,
+  "slow_avg_steps": 80.0,
+  "slow_avg_plans": 20.0,
+  "token_macro_accuracy": 0.15625,
+  "gate_auc_fast_failure": NaN,
+  "tasks": [
+    {
+      "episode": 0,
+      "fast": {
+        "success": 1,
+        "steps": 7,
+        "length": 7
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.20661164820194244,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 1
+    },
+    {
+      "episode": 1,
+      "fast": {
+        "success": 1,
+        "steps": 9,
+        "length": 9
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.1423782855272293,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 1
+    },
+    {
+      "episode": 2,
+      "fast": {
+        "success": 1,
+        "steps": 12,
+        "length": 12
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.4450875222682953,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 1
+    },
+    {
+      "episode": 3,
+      "fast": {
+        "success": 1,
+        "steps": 6,
+        "length": 6
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.3056793212890625,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 1
+    },
+    {
+      "episode": 4,
+      "fast": {
+        "success": 1,
+        "steps": 15,
+        "length": 15
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.6357498168945312,
+      "gate_trigger": true,
+      "selected": "slow",
+      "selected_success": 0
+    },
+    {
+      "episode": 5,
+      "fast": {
+        "success": 1,
+        "steps": 14,
+        "length": 14
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.03763240575790405,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 1
+    },
+    {
+      "episode": 6,
+      "fast": {
+        "success": 1,
+        "steps": 14,
+        "length": 14
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.47749361395835876,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 1
+    },
+    {
+      "episode": 7,
+      "fast": {
+        "success": 1,
+        "steps": 13,
+        "length": 13
+      },
+      "slow": {
+        "success": 0,
+        "steps": 80,
+        "plans": 20
+      },
+      "gate_prob": 0.2087266743183136,
+      "gate_trigger": false,
+      "selected": "fast",
+      "selected_success": 1
+    }
+  ]
+}

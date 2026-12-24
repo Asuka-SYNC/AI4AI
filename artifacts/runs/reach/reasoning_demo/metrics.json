@@ -1,0 +1,14 @@
+{
+  "device": "cpu",
+  "goal_slots": 128,
+  "total_memory_slots": 262,
+  "queries": 100,
+  "top1_accuracy": 0.91,
+  "mean_steps": 3.22,
+  "mean_confidence": 0.7703583371639252,
+  "interrupt_switches": 17,
+  "interrupt_success_rate": 1.0,
+  "resume_success_rate": 1.0,
+  "query_noise": 0.01,
+  "world_model": "artifacts/runs/reach/hjepa/checkpoints/best.pt"
+}

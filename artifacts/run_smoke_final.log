@@ -1,0 +1,115 @@
+[1/8] action-free JEPA pretraining
+[train_jepa] rank=0/1 device=cpu distributed=False
+[jepa_action_free] parameters=1,520,274 trainable=943,858
+[action_free] step 1/200 loss=2.9316 pred=1.3351 reg=0.0171 lr=5.00e-05
+[action_free] step 100/200 loss=0.2508 pred=0.1232 reg=0.0287 lr=3.02e-04
+[action_free] val step 100: {"loss": 0.2664, "pred_loss": 0.1217, "reg_loss": 0.0292, "state_loss": 0.0087, "rollout_loss": 0.1439}
+[action_free] step 200/200 loss=0.4149 pred=0.2292 reg=0.0233 lr=2.50e-05
+[action_free] val step 200: {"loss": 0.4227, "pred_loss": 0.2186, "reg_loss": 0.0257, "state_loss": 0.0083, "rollout_loss": 0.274}
+done: artifacts/runs/reach/jepa_action_free
+[2/8] action-conditioned JEPA
+[train_jepa] rank=0/1 device=cpu distributed=False
+[load_partial] artifacts/runs/reach/jepa_action_free/checkpoints/best.pt: missing=8 unexpected=0
+  missing: ['action_encoder.net.0.weight', 'action_encoder.net.0.bias', 'action_encoder.net.1.weight', 'action_encoder.net.1.bias', 'action_encoder.net.3.weight', 'action_encoder.net.3.bias', 'action_encoder.net.4.weight', 'action_encoder.net.4.bias'] 
+[jepa_action_conditioned] parameters=1,529,046 trainable=952,630
+[action_conditioned] step 1/200 loss=0.3432 pred=0.1732 reg=0.0299 lr=5.00e-05
+[action_conditioned] step 100/200 loss=0.2062 pred=0.1020 reg=0.0271 lr=3.02e-04
+[action_conditioned] val step 100: {"loss": 0.2879, "pred_loss": 0.1426, "reg_loss": 0.0251, "state_loss": 0.0061, "rollout_loss": 0.1797}
+[action_conditioned] step 200/200 loss=0.3203 pred=0.1732 reg=0.0221 lr=2.50e-05
+[action_conditioned] val step 200: {"loss": 0.36, "pred_loss": 0.1829, "reg_loss": 0.0261, "state_loss": 0.0067, "rollout_loss": 0.2346}
+done: artifacts/runs/reach/jepa_action_conditioned
+[3/8] IDM-JEPA (semi-supervised inverse dynamics)
+[train_idm] rank=0/1 device=cpu distributed=False
+[load_partial] artifacts/runs/reach/jepa_action_conditioned/checkpoints/best.pt: missing=8 unexpected=0
+  missing: ['idm.net.0.weight', 'idm.net.0.bias', 'idm.net.1.weight', 'idm.net.1.bias', 'idm.net.3.weight', 'idm.net.3.bias', 'idm.net.5.weight', 'idm.net.5.bias'] 
+[idm_jepa] parameters=1,661,656 trainable=1,085,240
+[idm] step 1/200 loss=0.5979 idm=0.4369 labels=0.094
+[idm] step 100/200 loss=0.3184 idm=0.2303 labels=0.062
+[idm] val step 100: {"loss": 0.2605, "pred_loss": 0.0522, "reg_loss": 0.0292, "idm_loss": 0.1534, "state_loss": 0.0052}
+[idm] step 200/200 loss=0.1606 idm=0.0924 labels=0.047
+[idm] val step 200: {"loss": 0.1468, "pred_loss": 0.0405, "reg_loss": 0.0281, "idm_loss": 0.0664, "state_loss": 0.0024}
+done: artifacts/runs/reach/idm_jepa
+[4/8] hierarchical JEPA
+[train_hjepa] rank=0/1 device=cpu distributed=False
+[init] level1 from artifacts/runs/reach/jepa_action_conditioned/checkpoints/best.pt: missing=0 unexpected=0
+[hjepa] parameters=2,030,256 trainable=1,387,408
+[hjepa] step 1/200 loss=2.4308 l1=0.2292 l2=2.2016
+[hjepa] step 100/200 loss=0.4338 l1=0.2019 l2=0.2320
+[hjepa] val step 100: {"loss": 0.5237, "level1": 0.2785, "level2": 0.2452, "level1_pred": 0.1249, "level2_pred": 0.1783, "level1_reg": 0.029, "level2_reg": 0.0296, "level1_state": 0.0078, "level2_state": 0.0075}
+[hjepa] step 200/200 loss=0.3909 l1=0.2039 l2=0.1870
+[hjepa] val step 200: {"loss": 0.4298, "level1": 0.2326, "level2": 0.1972, "level1_pred": 0.102, "level2_pred": 0.1311, "level1_reg": 0.0301, "level2_reg": 0.0304, "level1_state": 0.0065, "level2_state": 0.0071}
+done: artifacts/runs/reach/hjepa
+[5/8] goal-conditioned fast policy
+[train_policy] device=cpu
+[train_policy] loaded world model artifacts/runs/reach/hjepa/checkpoints/best.pt: missing=0 unexpected=0
+[train_policy] policy parameters=602,904, horizon=4, current_level=1, goal_level=2
+[policy] step 1/300 loss=0.5388
+[policy] step 100/300 loss=0.0553
+[policy] val step 100: loss=0.0583
+[policy] step 200/300 loss=0.0201
+[policy] val step 200: loss=0.0579
+[policy] step 300/300 loss=0.0151
+[policy] val step 300: loss=0.0559
+done: artifacts/runs/reach/policy
+[6/8] latent VQ tokenizer + slow token controller
+[train_tokens] device=cpu
+[train_tokens] loaded world model: missing=0 unexpected=0
+[train_tokens] VQ parameters=68,224
+[vq] step 1/200 loss=2.4535 recon=1.1140
+[vq] step 100/200 loss=1.5788 recon=0.3102
+[vq] step 200/200 loss=1.5266 recon=0.3326
+[train_tokens] token controller parameters=284,425
+[token] step 1/200 loss=2.5508 train_acc=0.094 val_acc=0.148
+[token] step 100/200 loss=0.8937 train_acc=0.672 val_acc=0.195
+[token] step 200/200 loss=0.5242 train_acc=0.773 val_acc=0.148
+done: artifacts/runs/reach/tokens (macro-action token accuracy 0.195)
+[7/8] metacognitive gate
+[train_gate] device=cpu
+[train_gate] loaded world=artifacts/runs/reach/hjepa/checkpoints/best.pt, policy=artifacts/runs/reach/policy/checkpoints/best.pt
+[train_gate] 20/80 episodes: fast success=0.95
+[train_gate] 40/80 episodes: fast success=0.93
+[train_gate] 60/80 episodes: fast success=0.90
+[train_gate] 80/80 episodes: fast success=0.91
+[train_gate] 20/33 episodes: fast success=0.85
+[train_gate] train episodes=80 fast_success=0.912 positives=7
+[train_gate] val episodes=33 fast_success=0.879 positives=4
+[train_gate] gate parameters=18,195, feature_dim=9
+[gate] step 1/150 loss=1.1233
+[gate] step 20/150 loss=0.5847
+[gate] step 40/150 loss=0.6985
+[gate] step 50: train_acc=0.912 val_acc=0.697 train_auc=0.986 val_auc=0.362
+[gate] step 60/150 loss=0.3482
+[gate] step 80/150 loss=0.0844
+[gate] step 100/150 loss=0.1380
+[gate] step 100: train_acc=0.988 val_acc=0.818 train_auc=1.000 val_auc=0.328
+[gate] step 120/150 loss=0.0798
+[gate] step 140/150 loss=0.0439
+[gate] step 150: train_acc=1.000 val_acc=0.818 train_auc=1.000 val_auc=0.336
+done: artifacts/runs/reach/gate
+[8/8] evaluation
+[evaluate] device=cpu, tasks=8, dataset=artifacts/data/reach_val.npz
+[evaluate] loaded world=artifacts/runs/reach/hjepa/checkpoints/best.pt, policy=artifacts/runs/reach/policy/checkpoints/best.pt
+[evaluate] loaded gate=artifacts/runs/reach/gate/checkpoints/best.pt (val_auc=0.3620689655172414)
+[evaluate] token controller macro-action accuracy=0.156
+[evaluate] task 1/8 ep=0: fast=1 slow=0 gate_p=0.758 selected=slow
+[evaluate] task 2/8 ep=1: fast=1 slow=0 gate_p=0.028 selected=fast
+[evaluate] task 3/8 ep=2: fast=1 slow=0 gate_p=0.008 selected=fast
+[evaluate] task 4/8 ep=3: fast=1 slow=0 gate_p=0.680 selected=slow
+[evaluate] task 5/8 ep=4: fast=1 slow=0 gate_p=0.024 selected=fast
+[evaluate] task 6/8 ep=5: fast=1 slow=0 gate_p=0.092 selected=fast
+[evaluate] task 7/8 ep=6: fast=1 slow=0 gate_p=0.434 selected=fast
+[evaluate] task 8/8 ep=7: fast=1 slow=0 gate_p=0.001 selected=fast
+{
+  "num_tasks": 8,
+  "fast_success_rate": 1.0,
+  "slow_success_rate": 0.0,
+  "gate_selected_success_rate": 0.75,
+  "gate_trigger_rate": 0.25,
+  "fast_avg_steps": 11.25,
+  "slow_avg_steps": 80.0,
+  "slow_avg_plans": 20.0,
+  "token_macro_accuracy": 0.15625,
+  "gate_auc_fast_failure": NaN
+}
+done: artifacts/runs/reach/eval/metrics.json
+smoke pipeline complete: configs/smoke_reach.yaml

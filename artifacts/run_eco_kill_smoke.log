@@ -1,0 +1,22 @@
+[eco] device=cuda:0 obs_dim=41 world_params=299,270
+[evo] gen 00 best=0.200 mean=0.200
+[evo] gen 01 best=0.200 mean=0.200
+[evo] gen 02 best=0.200 mean=0.199
+[evo] gen 03 best=0.200 mean=0.199
+[evo] gen 04 best=10.200 mean=0.408
+[evo] gen 05 best=10.200 mean=0.824
+[evo] gen 06 best=10.200 mean=0.825
+[evo] gen 07 best=10.200 mean=0.823
+[evo] gen 08 best=10.200 mean=1.033
+[evo] gen 09 best=10.200 mean=1.033
+{
+  "final_test": {
+    "fitness": 10.2,
+    "food": 0.0,
+    "kills": 1.0,
+    "survival": 1.0,
+    "recorded": []
+  },
+  "best_fitness": 10.2
+}
+done: artifacts/runs/eco_kill

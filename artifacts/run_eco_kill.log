@@ -1,0 +1,42 @@
+[eco] device=cuda:0 obs_dim=41 world_params=299,270
+[evo] gen 00 best=0.200 mean=0.200
+[evo] gen 01 best=0.200 mean=0.200
+[evo] gen 02 best=0.200 mean=0.199
+[evo] gen 03 best=0.200 mean=0.199
+[evo] gen 04 best=10.200 mean=0.408
+[evo] gen 05 best=10.200 mean=0.824
+[evo] gen 06 best=10.200 mean=0.825
+[evo] gen 07 best=10.200 mean=0.823
+[evo] gen 08 best=10.200 mean=1.033
+[evo] gen 09 best=10.200 mean=1.033
+[evo] gen 10 best=10.200 mean=1.241
+[evo] gen 11 best=10.200 mean=1.449
+[evo] gen 12 best=10.200 mean=2.282
+[evo] gen 13 best=10.200 mean=2.490
+[evo] gen 14 best=10.200 mean=3.533
+[evo] gen 15 best=10.200 mean=4.574
+[evo] gen 16 best=10.200 mean=3.323
+[evo] gen 17 best=10.200 mean=3.323
+[evo] gen 18 best=10.200 mean=3.112
+[evo] gen 19 best=10.200 mean=4.366
+[evo] gen 20 best=10.200 mean=3.323
+[evo] gen 21 best=10.200 mean=3.532
+[evo] gen 22 best=10.200 mean=3.948
+[evo] gen 23 best=10.200 mean=3.324
+[evo] gen 24 best=10.200 mean=2.699
+[evo] gen 25 best=10.200 mean=3.950
+[evo] gen 26 best=10.200 mean=3.530
+[evo] gen 27 best=10.200 mean=3.532
+[evo] gen 28 best=10.200 mean=4.783
+[evo] gen 29 best=10.200 mean=3.949
+{
+  "final_test": {
+    "fitness": 10.2,
+    "food": 0.0,
+    "kills": 1.0,
+    "survival": 1.0,
+    "recorded": []
+  },
+  "best_fitness": 10.2
+}
+done: artifacts/runs/eco_kill

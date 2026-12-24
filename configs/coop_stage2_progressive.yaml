@@ -1,0 +1,26 @@
+# Progressive Stage 2: start small, expand hidden width preserving behaviour.
+run_dir: artifacts/runs/coop_stage2_progressive
+seed: 0
+
+coop:
+  population: 48
+  elite_frac: 0.25
+  mutation_sigma: 0.08
+  max_steps: 80
+
+world:
+  width: 7
+  height: 5
+  max_steps: 80
+  n_agents: 2
+  n_messages: 12
+  leader_fixed: true
+
+progressive:
+  phases:
+    - hidden: 32
+      generations: 20
+    - hidden: 128
+      generations: 20
+    - hidden: 256
+      generations: 20

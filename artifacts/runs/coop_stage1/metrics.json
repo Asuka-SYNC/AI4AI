@@ -1,0 +1,484 @@
+{
+  "generations": [
+    {
+      "generation": 0,
+      "best_fitness": 1.4,
+      "mean_fitness": -0.10000000000000003,
+      "best_food": 0,
+      "best_stone_moves": 1,
+      "best_max_height": 0
+    },
+    {
+      "generation": 1,
+      "best_fitness": 2.4,
+      "mean_fitness": 0.5718749999999999,
+      "best_food": 0,
+      "best_stone_moves": 1,
+      "best_max_height": 1
+    },
+    {
+      "generation": 2,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.611875,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 3,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.53375,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 4,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.44,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 5,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.643125,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 6,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.65875,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 7,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.7056249999999998,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 8,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.7212499999999998,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 9,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.736875,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 10,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.7525,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 11,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.799375,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 12,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.90875,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 13,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.8931250000000002,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 14,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.861875,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 15,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.674375,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 16,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.8775,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 17,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.84625,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 18,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.080625,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 19,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.9556250000000001,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 20,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.174375,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 21,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.065,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 22,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.1275,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 23,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.236875,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 24,
+      "best_fitness": 13.96,
+      "mean_fitness": 0.9556250000000001,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 25,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.22125,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 26,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.080625,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 27,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.48,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 28,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.32375,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 29,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.183125,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 30,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.245625,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 31,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.13625,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 32,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.07375,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 33,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.77,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 34,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.4974999999999996,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 35,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.8343749999999996,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 36,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.8343749999999994,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 37,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.8656249999999994,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 38,
+      "best_fitness": 13.96,
+      "mean_fitness": 1.8499999999999994,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 39,
+      "best_fitness": 13.96,
+      "mean_fitness": 2.3518749999999993,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 40,
+      "best_fitness": 13.96,
+      "mean_fitness": 2.5168749999999993,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 41,
+      "best_fitness": 13.96,
+      "mean_fitness": 2.438749999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 42,
+      "best_fitness": 13.96,
+      "mean_fitness": 2.360624999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 43,
+      "best_fitness": 13.96,
+      "mean_fitness": 2.344999999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 44,
+      "best_fitness": 13.96,
+      "mean_fitness": 2.3918749999999993,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 45,
+      "best_fitness": 13.96,
+      "mean_fitness": 2.1887499999999998,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 46,
+      "best_fitness": 13.96,
+      "mean_fitness": 2.4543749999999993,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 47,
+      "best_fitness": 13.96,
+      "mean_fitness": 2.235624999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 48,
+      "best_fitness": 13.96,
+      "mean_fitness": 2.768749999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 49,
+      "best_fitness": 13.96,
+      "mean_fitness": 3.098749999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 50,
+      "best_fitness": 13.96,
+      "mean_fitness": 2.9424999999999994,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 51,
+      "best_fitness": 13.96,
+      "mean_fitness": 3.709999999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 52,
+      "best_fitness": 13.96,
+      "mean_fitness": 5.099374999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 53,
+      "best_fitness": 13.96,
+      "mean_fitness": 4.534999999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 54,
+      "best_fitness": 13.96,
+      "mean_fitness": 3.946249999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 55,
+      "best_fitness": 13.96,
+      "mean_fitness": 5.342499999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 56,
+      "best_fitness": 13.96,
+      "mean_fitness": 4.534999999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 57,
+      "best_fitness": 13.96,
+      "mean_fitness": 4.503749999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 58,
+      "best_fitness": 13.96,
+      "mean_fitness": 4.416874999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    },
+    {
+      "generation": 59,
+      "best_fitness": 13.96,
+      "mean_fitness": 5.279999999999999,
+      "best_food": 1,
+      "best_stone_moves": 1,
+      "best_max_height": 2
+    }
+  ]
+}

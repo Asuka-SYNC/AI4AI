@@ -1,0 +1,16 @@
+[stereo] device=cuda:0 train=80 val=20 pixels=(100, 32, 2, 64, 64, 3)
+[stereo] step 1 pos=0.7650 jepa=0.1647 reg=0.8737
+[stereo] step 100 pos=0.0218 jepa=0.0518 reg=0.6768
+[stereo] step 200 pos=0.0030 jepa=0.0364 reg=0.5580
+[stereo] step 300 pos=0.0024 jepa=0.0301 reg=0.5094
+[stereo] step 400 pos=0.0036 jepa=0.0257 reg=0.4813
+[stereo] step 500 pos=0.0020 jepa=0.0245 reg=0.4579
+[stereo] eval {'mse_all_scaled': 0.0024521241954062133, 'mse_visible_scaled': 0.002337728231213987, 'mse_occluded_scaled': 0.0028823776869103313, 'rmse_all_raw': 0.012931586631919435, 'rmse_visible_raw': 0.012671991768057108, 'rmse_occluded_raw': 0.013948658787978702}
+[mono] step 1 pos=0.4818 jepa=0.1272 reg=0.8790
+[mono] step 100 pos=0.0351 jepa=0.0616 reg=0.6573
+[mono] step 200 pos=0.0116 jepa=0.0443 reg=0.5724
+[mono] step 300 pos=0.0099 jepa=0.0383 reg=0.5192
+[mono] step 400 pos=0.0150 jepa=0.0426 reg=0.5051
+[mono] step 500 pos=0.0052 jepa=0.0351 reg=0.4903
+[mono] eval {'mse_all_scaled': 0.005366367963142693, 'mse_visible_scaled': 0.003775227954611182, 'mse_occluded_scaled': 0.01163807933917269, 'rmse_all_raw': 0.02196835343298366, 'rmse_visible_raw': 0.019579165885132192, 'rmse_occluded_raw': 0.02964004612298423}
+done: artifacts/runs/stereo_occlusion
