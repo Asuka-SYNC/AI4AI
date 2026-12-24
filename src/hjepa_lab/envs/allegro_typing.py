@@ -42,7 +42,7 @@ class AllegroTypingWorld:
 
     def __init__(
         self,
-        image_size: int = 64,
+        image_size: int = 128,
         frame_skip: int = 4,
         target: str = "A",
         seed: int = 0,
@@ -56,6 +56,12 @@ class AllegroTypingWorld:
         spec = self._build_spec()
         self.model = spec.compile()
         self.data = mujoco.MjData(self.model)
+        # Slightly stiffen the Allegro finger position servos; the vendored hand
+        # XML uses kp=1, which is too soft for reliable key presses.
+        for act_id in range(4, self.model.nu):
+            self.model.actuator_gainprm[act_id, 0] = 30.0
+            self.model.actuator_biasprm[act_id, 1] = -30.0
+            self.model.actuator_biasprm[act_id, 2] = -1.0
         self.renderer = mujoco.Renderer(self.model, height=self.image_size, width=self.image_size)
         self.key_geoms: Dict[str, str] = {}
         for ch in LETTERS:
@@ -75,7 +81,7 @@ class AllegroTypingWorld:
 
     # ------------------------------------------------------------------
     def _build_spec(self) -> mujoco.MjSpec:
-        assets = []
+        assets = [f'<mesh name="keycap" file="{TYPING_DIR / "keycap.stl"}"/>']
         for ch in LETTERS:
             path = TYPING_DIR / "letters" / f"{ch}.png"
             assets.append(
@@ -85,6 +91,7 @@ class AllegroTypingWorld:
         assets.append(
             f'<texture name="screen_tex" type="2d" file="{screen_path}" width="256" height="96"/>')
         assets.append('<material name="screen_mat" texture="screen_tex"/>')
+        assets.append('<material name="keycap_mat" rgba=".92 .92 .88 1" specular=".35" shininess=".6"/>')
         assets.append('<texture name="floor_tex" type="2d" builtin="checker" width="128" height="128" rgb1=".13 .17 .18" rgb2=".17 .22 .22"/>')
         assets.append('<material name="floor_mat" texture="floor_tex" texrepeat="3 3"/>')
         asset_xml = "\n".join(assets)
@@ -95,22 +102,26 @@ class AllegroTypingWorld:
             ys = np.linspace(-0.16, 0.16, len(letters))
             for ch, y in zip(letters, ys):
                 keys.append(
-                    f'<geom name="key_{ch}" type="box" pos="{x:.3f} {y:.3f} .2965" '
-                    f'size=".016 .016 .004" material="key_mat_{ch}" friction="1 .1 .1"/>'
+                    f'<geom name="key_{ch}" type="mesh" mesh="keycap" pos="{x:.3f} {y:.3f} .2925" '
+                    f'material="keycap_mat" friction="1 .1 .1"/>'
+                )
+                keys.append(
+                    f'<geom name="label_{ch}" type="plane" pos="{x:.3f} {y:.3f} .3007" '
+                    f'size=".0145 .0145 .001" material="key_mat_{ch}" contype="0" conaffinity="0"/>'
                 )
         key_xml = "\n".join(keys)
 
         arms = []
         for side, y in (("left", -0.27), ("right", 0.27)):
-            arms.append(f'<body name="{side}_base" pos="0 {y} .42">'
+            arms.append(f'<body name="{side}_base" pos="0 {y} .39">'
                         f'<geom type="box" size=".035 .035 .035" rgba=".22 .22 .25 1" contype="0" conaffinity="0"/>'
                         f'<body name="{side}_upper" pos="0 0 .02">'
                         f'<joint name="{side}_j1" type="hinge" axis="0 0 1" range="-1.6 1.6" damping=".2"/>'
-                        f'<geom type="capsule" fromto="0 0 0 .22 0 0" size=".022" rgba=".70 .45 .25 1" contype="0" conaffinity="0"/>'
-                        f'<body name="{side}_fore" pos=".22 0 0">'
+                        f'<geom type="capsule" fromto="0 0 0 .28 0 0" size=".022" rgba=".70 .45 .25 1" contype="0" conaffinity="0"/>'
+                        f'<body name="{side}_fore" pos=".28 0 0">'
                         f'<joint name="{side}_j2" type="hinge" axis="0 0 1" range="-1.8 1.8" damping=".2"/>'
-                        f'<geom type="capsule" fromto="0 0 0 .18 0 0" size=".019" rgba=".78 .56 .30 1" contype="0" conaffinity="0"/>'
-                        f'<body name="{side}_wrist" pos=".18 0 0">'
+                        f'<geom type="capsule" fromto="0 0 0 .24 0 0" size=".019" rgba=".78 .56 .30 1" contype="0" conaffinity="0"/>'
+                        f'<body name="{side}_wrist" pos=".24 0 0">'
                         f'<geom type="sphere" size=".03" rgba=".20 .60 1 1" contype="0" conaffinity="0"/>'
                         f'<site name="{side}_mount" pos="0 0 0" quat="0.7071068 0 0.7071068 0"/>'
                         f'</body></body></body></body>')
@@ -128,11 +139,11 @@ class AllegroTypingWorld:
     <light pos="0 -1 2" dir="0 0 -1" diffuse=".8 .8 .8"/>
     <light pos=".5 -1 .7" dir="0 0 -1" diffuse=".5 .5 .5"/>
     <geom name="floor" type="plane" size="2 2 .1" material="floor_mat"/>
-    <body name="look" pos=".35 .03 .34">
+    <body name="look" pos=".35 .06 .32">
       <geom type="sphere" size=".001" contype="0" conaffinity="0"/>
     </body>
-    <camera name="left" pos=".05 -1.02 .82" mode="targetbody" target="look"/>
-    <camera name="right" pos=".17 -1.02 .82" mode="targetbody" target="look"/>
+    <camera name="left" pos=".05 -0.65 .98" mode="targetbody" target="look"/>
+    <camera name="right" pos=".17 -0.65 .98" mode="targetbody" target="look"/>
     {arm_xml}
     <body name="keyboard_base" pos=".38 0 .275">
       <geom type="box" size=".115 .185 .015" rgba=".14 .16 .18 1"/>
@@ -143,10 +154,10 @@ class AllegroTypingWorld:
     </body>
   </worldbody>
   <actuator>
-    <position joint="left_j1" kp="30" kv="2" ctrlrange="-1.5 1.5"/>
-    <position joint="left_j2" kp="30" kv="2" ctrlrange="-1.5 1.5"/>
-    <position joint="right_j1" kp="30" kv="2" ctrlrange="-1.5 1.5"/>
-    <position joint="right_j2" kp="30" kv="2" ctrlrange="-1.5 1.5"/>
+    <position joint="left_j1" kp="5000" kv="50" ctrlrange="-1.8 1.8"/>
+    <position joint="left_j2" kp="5000" kv="50" ctrlrange="-1.8 1.8"/>
+    <position joint="right_j1" kp="5000" kv="50" ctrlrange="-1.8 1.8"/>
+    <position joint="right_j2" kp="5000" kv="50" ctrlrange="-1.8 1.8"/>
   </actuator>
 </mujoco>
 """
@@ -217,7 +228,9 @@ class AllegroTypingWorld:
         action = np.asarray(action, dtype=np.float64).reshape(-1)
         if action.shape[0] != self.action_dim:
             raise ValueError(f"expected action dim {self.action_dim}, got {action.shape}")
-        self.data.ctrl[:] = np.clip(action, -1.5, 1.5)
+        lo = self.model.actuator_ctrlrange[:, 0]
+        hi = self.model.actuator_ctrlrange[:, 1]
+        self.data.ctrl[:] = np.clip(action, lo, hi)
         for _ in range(self.frame_skip):
             mujoco.mj_step(self.model, self.data)
         self._contacts_pressed()

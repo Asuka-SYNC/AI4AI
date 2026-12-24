@@ -22,3 +22,5 @@ artifacts/runs/**/checkpoints/
 .env
 .env.*
 !.env.example
+
+MUJOCO_LOG.TXT

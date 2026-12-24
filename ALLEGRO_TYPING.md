@@ -42,3 +42,30 @@ a single-key baseline with a 20–50M vision-motor policy, then a parameter ladd
 and growing-expert comparison.  The keyboard key labels are present as textures;
 at 64×64 the letters may be hard to read, so training should use at least
 128×128 or a closer camera.
+
+
+## Camera, keycaps, and first training baseline
+
+Improvements made for the first training pass:
+
+- cameras raised to z=0.98 and moved closer (y=-0.65), default image size 128;
+- keyboard keycaps replaced by beveled frustum meshes (`assets/typing/keycap.stl`)
+  with separate letter-label planes;
+- arm stiffness increased so the scripted fingertip-IK expert can reach all 26
+  keys;
+- shortest single-key demo pipeline added.
+
+Single-key expert: `scripts/collect_typing_demos.py` (fingertip IK) reaches
+**26/26 keys** on the current testbed.  It generated 260 frames.
+
+First behavior-cloning baseline (`scripts/train_typing_bc.py`):
+
+- ResNet34, **21,452,772 parameters**;
+- target one-hot + 64x64 stereo images;
+- target-to-arm-target imitation;
+- result: **9/26** single-key successes.
+
+This is a pipeline baseline, not a good typing model.  It does not yet learn
+finger dexterity, sequence execution, or generalisation; the next iteration must
+address the poor closed-loop accuracy and then compare fixed models with
+capacity-growing expert/adapter modules.
