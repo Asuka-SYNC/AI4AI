@@ -8,7 +8,7 @@ SCARA typing testbed.
 - two **ALOHA / ViperX** 6-DOF arms from MuJoCo Menagerie (the stock grippers
   are removed);
 - two **Allegro Hand V3** hands mounted at the wrist sites (16 DOF each);
-- a 26-key labelled keyboard with beveled keycaps;
+- a 27-key labelled keyboard (A–Z + DEL) with beveled keycaps; DEL removes the last correct prefix character;
 - a dynamic target/typed screen;
 - five camera views:
   - `front`

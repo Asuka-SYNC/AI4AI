@@ -22,6 +22,20 @@ class TestAllegroTypingHD(unittest.TestCase):
         self.assertEqual(info["target"], "A")
         self.assertEqual(info["typed"], "")
 
+    def test_backspace(self):
+        env = AllegroTypingHDWorld(image_size=64, target="HELLO")
+        env.typed_text = "HE"
+        env._apply_key("DEL")
+        self.assertEqual(env.typed_text, "H")
+        env._apply_key("DEL")
+        env._apply_key("DEL")
+        self.assertEqual(env.typed_text, "")
+
+    def test_del_key_exists(self):
+        env = AllegroTypingHDWorld(image_size=64, target="A")
+        self.assertIn("key_DEL", env.key_geoms)
+        self.assertEqual(len(env.key_geoms), 27)
+
     def test_sequence_target(self):
         env = AllegroTypingHDWorld(image_size=64, target="HELLO")
         obs = env.reset(target="HELLO")

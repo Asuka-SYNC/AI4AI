@@ -9,10 +9,13 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
+import os
+
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-import mujoco
+os.environ.setdefault("MUJOCO_GL", "egl")
+import mujoco  # noqa: E402
 
 LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 ASSET_DIR = Path(__file__).resolve().parents[3] / "assets"
@@ -69,8 +72,8 @@ class AllegroTypingHDWorld:
                 self.model.actuator_gainprm[act_id, 0] = hand_kp
                 self.model.actuator_biasprm[act_id, 1] = -hand_kp
                 self.model.actuator_biasprm[act_id, 2] = -1.0
-        self.key_geoms = {f"key_{ch}": ch for ch in LETTERS}
-        for ch in LETTERS:
+        self.key_geoms = {f"key_{ch}": ch for ch in list(LETTERS) + ["DEL"]}
+        for ch in list(LETTERS) + ["DEL"]:
             if mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_GEOM, f"key_{ch}") < 0:
                 raise RuntimeError(f"missing key_{ch}")
         self.screen_texture = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_TEXTURE, "screen_tex")
@@ -116,7 +119,7 @@ class AllegroTypingHDWorld:
             textures[role] = tex_name
             spec.add_material(name=mat_name, textures=textures)
 
-        for ch in LETTERS:
+        for ch in list(LETTERS) + ["DEL"]:
             add_tex_mat(f"key_tex_{ch}", f"key_mat_{ch}", TYPING_DIR / "letters" / f"{ch}.png")
         # The screen has a wider texture.
         spec.add_texture(
@@ -171,6 +174,16 @@ class AllegroTypingHDWorld:
                     pos=[x, y, 0.3264], size=[0.0145, 0.0145, 0.00035],
                     material=f"key_mat_{ch}", contype=0, conaffinity=0,
                 )
+        # Delete/backspace key at the right of the bottom row.
+        spec.worldbody.add_geom(
+            name="key_DEL", type=mujoco.mjtGeom.mjGEOM_MESH, meshname="keycap",
+            pos=[0.04, 0.16, 0.318], material="keycap_mat", friction=[1.0, 0.1, 0.1],
+        )
+        spec.worldbody.add_geom(
+            name="label_DEL", type=mujoco.mjtGeom.mjGEOM_BOX,
+            pos=[0.04, 0.16, 0.3264], size=[0.0145, 0.0145, 0.00035],
+            material="key_mat_DEL", contype=0, conaffinity=0,
+        )
         spec.worldbody.add_geom(name="screen", type=mujoco.mjtGeom.mjGEOM_BOX,
                                 pos=[0.0, 0.60, 0.48], size=[0.34, 0.008, 0.10],
                                 material="screen_mat", contype=0, conaffinity=0)
@@ -214,6 +227,13 @@ class AllegroTypingHDWorld:
         return self.observation()
 
     # ------------------------------------------------------------------
+    def _apply_key(self, ch: str) -> None:
+        if ch == "DEL":
+            if self.typed_text:
+                self.typed_text = self.typed_text[:-1]
+        elif self.target_text.startswith(self.typed_text + ch):
+            self.typed_text += ch
+
     def _contacts_pressed(self) -> None:
         force = np.zeros(6, dtype=np.float64)
         active: set[str] = set()
@@ -235,8 +255,7 @@ class AllegroTypingHDWorld:
         for key in active:
             if key not in self._key_holding:
                 ch = self.key_geoms[key]
-                if self.target_text.startswith(self.typed_text + ch):
-                    self.typed_text += ch
+                self._apply_key(ch)
         self._key_holding = active
 
     def step(self, action: np.ndarray) -> Tuple[Dict[str, Any], float, bool, Dict[str, Any]]:
